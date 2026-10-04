@@ -1,0 +1,225 @@
+{
+  "main": {
+    "id": "488b3f8728c361e9",
+    "type": "split",
+    "children": [
+      {
+        "id": "453a8f18f47f3ed6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "79e816c0e2e838d7",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "12-LABS/06 SilentMonitor.md.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "06 SilentMonitor.md"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "973869f60cdf2ed1",
+    "type": "split",
+    "children": [
+      {
+        "id": "7b13c741dc471f2f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7e85ab1a6ddc2762",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "c927e979049de553",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "search",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "820e53b9e8045920",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 234.5
+  },
+  "right": {
+    "id": "33607da0ad2a97f0",
+    "type": "split",
+    "children": [
+      {
+        "id": "2d175780cd19b740",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9d55e98c134801cd",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "a8f7df2aab7d6c91",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "a98c1893a240651f",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "eae03ea34c59fb28",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "7bffdbc10295da59",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "79e816c0e2e838d7",
+  "lastOpenFiles": [
+    "12-LABS/07 VoltLabs.md",
+    "Untitled.canvas",
+    "13 - eJPT/05 - Decision Trees.md",
+    "13 - eJPT/04 - Windows Checklist.md",
+    "13 - eJPT/03 - Linux Checklist.md",
+    "13 - eJPT/01 - Network Map.md",
+    "13 - eJPT/00 - Exam Strategy.md",
+    "13 - eJPT/06 - Pivoting Setup.md",
+    "13 - eJPT/02 - Credential Tracker.md",
+    "11-CHEATSHEETS/metasploit_enumeration.md.md",
+    "05-POST-EXPLOITATION/index.md.md",
+    "04-EXPLOITATION/web.md.md",
+    "03-ENUMERATION/web_enumeration.md.md",
+    "03-ENUMERATION/enumeration.md.md",
+    "02-RECON/index.md.md",
+    "01-METHODOLOGY/flow.md.md",
+    "00-START-HERE/index.md.md",
+    "04-EXPLOITATION/server.md.md",
+    "11-CHEATSHEETS/burpsuite.md.md",
+    "09-ACTIVE-DIRECTORY/index.md.md",
+    "11-CHEATSHEETS/hashcat.md.md",
+    "08-PIVOTING/index.md.md",
+    "11-CHEATSHEETS/nmap.md.md",
+    "12-LABS/04 Capstone.md.md",
+    "12-LABS/02 Recruit.md.md",
+    "06-PRIVESC/windows.md.md",
+    "06-PRIVESC/linux.md.md",
+    "13 - eJPT",
+    "00-START-HERE/Untitled",
+    "11-CHEATSHEETS",
+    "09-ACTIVE-DIRECTORY",
+    "05-POST-EXPLOITATION",
+    "12-LABS",
+    "10-CRYPTO",
+    "08-CHEATSHEETS",
+    "08-PIVOTING",
+    "07-CREDENTIALS"
+  ]
+}
