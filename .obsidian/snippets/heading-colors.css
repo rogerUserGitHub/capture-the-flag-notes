@@ -1,0 +1,35 @@
+/* Heading colours for the pentest vault.
+   Covers Reading view (.markdown-rendered) and Live Preview / editor (.cm-header-N).
+   Edit the six colours below to taste. */
+
+body {
+  --h1-colour: #e05d5d;   /* red     — note title          */
+  --h2-colour: #e0a33d;   /* orange  — main sections       */
+  --h3-colour: #4fb3d9;   /* blue    — services / vectors  */
+  --h4-colour: #6cc070;   /* green   — steps               */
+  --h5-colour: #b48ce0;   /* purple                        */
+  --h6-colour: #9aa0a6;   /* grey                          */
+}
+
+/* Slightly darker shades so they stay readable on a light theme */
+.theme-light {
+  --h1-colour: #c0392b;
+  --h2-colour: #b9770e;
+  --h3-colour: #1f7fa8;
+  --h4-colour: #2e8b3e;
+  --h5-colour: #7d4fb3;
+  --h6-colour: #5f6368;
+}
+
+.markdown-rendered h1, .cm-header-1 { color: var(--h1-colour); }
+.markdown-rendered h2, .cm-header-2 { color: var(--h2-colour); }
+.markdown-rendered h3, .cm-header-3 { color: var(--h3-colour); }
+.markdown-rendered h4, .cm-header-4 { color: var(--h4-colour); }
+.markdown-rendered h5, .cm-header-5 { color: var(--h5-colour); }
+.markdown-rendered h6, .cm-header-6 { color: var(--h6-colour); }
+
+/* Optional: thin underline under H2 to separate main sections. Delete if you don't want it. */
+.markdown-rendered h2 {
+  border-bottom: 1px solid var(--h2-colour);
+  padding-bottom: 0.15em;
+}

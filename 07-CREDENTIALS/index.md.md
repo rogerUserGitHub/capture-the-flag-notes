@@ -1,180 +1,237 @@
 # 07 — Credentials
 
-## Identifying the Hash
+Credentials are the thread that ties a whole engagement together: a password found on one box unlocks the next box, the database, or root. This note covers the full loop:
 
-Before cracking, confirm the algorithm.
+1. **Hunt** — where credentials hide on a compromised host
+2. **Reuse** — try what you find everywhere
+3. **Identify** — work out what kind of hash you have
+4. **Crack** — hashcat / John
+5. **Brute force** — online guessing with Hydra
 
-```bash
-hashcat --identify <hash>
-```
-
-**Common `/etc/shadow` prefixes:**
-
-|Prefix|Algorithm|
-|---|---|
-|`$1$`|MD5crypt|
-|`$2y$`|bcrypt|
-|`$5$`|SHA-256crypt|
-|`$6$`|SHA-512crypt|
-|`$y$`|yescrypt|
-
-**Salted vs unsalted:**
-
-- **Salted** (e.g. `/etc/shadow` hashes) — must brute-force; rainbow tables don't work
-- **Unsalted** (e.g. a raw MD5 or SHA-256 dump) — can use rainbow tables or online lookups
+Related: [[ssh]] (using found keys) · [[0.7 cred_harvesting]] (Windows/AD stores: LSASS, SAM, NTDS, DPAPI) · [[hashcat]] · [[johntheripper]] · [[hydra]]
 
 ---
 
-## Online Lookup (unsalted hashes only)
+## 1. Hunting for Credentials on a Host
+
+The most common places are **config files**, **logs**, and **history files**. linPEAS/winPEAS search many of these for you — their output often hands you a password directly:
+
+```
+[+] Searching passwords in config PHP files
+/var/www/html/config.php: $conn = new mysqli(localhost, 'db_user', 'password123');
+```
+
+That one line gives you a database login **and** a password to try against every system user.
+
+### Linux
+
+```bash
+# ── TARGET MACHINE ────────────────────────────────────────────
+# History files — passwords typed as command arguments
+cat ~/.bash_history /home/*/.bash_history 2>/dev/null
+cat ~/.zsh_history ~/.mysql_history ~/.python_history 2>/dev/null
+
+# Environment — tokens and DB creds
+env | grep -iE "pass|key|secret|token|api"
+
+# Web app configs — extremely high value
+cat /var/www/html/config.php /var/www/html/wp-config.php /var/www/html/.env 2>/dev/null
+grep -rliE "password|passwd|db_pass" /var/www /opt /etc 2>/dev/null
+
+# General configs / backups
+find / \( -name "*.conf" -o -name "*.config" -o -name ".env" -o -name "*.bak" \) 2>/dev/null \
+  | xargs grep -ilE "password|passwd|secret" 2>/dev/null
+
+# Logs (readable if you're in the adm group)
+grep -riE "pass|pwd" /var/log 2>/dev/null | head -50
+
+# SSH keys — and where this host connects / who it trusts
+find / \( -name "id_rsa" -o -name "id_ed25519" -o -name "*.pem" \) 2>/dev/null
+ls -la /home/*/.ssh/ /root/.ssh/ 2>/dev/null
+cat ~/.ssh/known_hosts ~/.ssh/config 2>/dev/null
+
+# Stored creds people forget
+cat ~/.netrc ~/.git-credentials 2>/dev/null
+find / -name ".git" -type d 2>/dev/null      # then: git log -p | grep -iE 'pass|secret|key'
+
+# Vaults → crack offline (section 4)
+find / \( -name "*.kdbx" -o -name "*.psafe3" \) 2>/dev/null
+
+# Mail spools
+cat /var/mail/* /var/spool/mail/* 2>/dev/null
+
+# Cloud creds
+cat ~/.aws/credentials 2>/dev/null; ls -la ~/.azure ~/.config/gcloud 2>/dev/null
+
+# Databases — users/notes tables often hold the next credential
+mysql -u <user> -p'<pass>' -e "show databases;"
+mysql -u <user> -p'<pass>' <db> -e "select * from users;"
+find / \( -name "*.db" -o -name "*.sqlite" \) 2>/dev/null   # sqlite3 file.db ".tables"
+
+# Password hashes (root-only normally)
+cat /etc/shadow 2>/dev/null
+```
+
+### Windows
+
+The full Windows list (unattend files, registry, PSReadLine, web.config, PuTTY, AutoLogon, SAM backups) lives in [[windows]] → _Filesystem & Credentials_. The top five:
+
+```powershell
+# ── TARGET MACHINE ────────────────────────────────────────────
+type %APPDATA%\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt 2>nul
+cmdkey /list
+type C:\Windows\Panther\Unattend.xml 2>nul
+reg query HKLM /f password /t REG_SZ /s 2>nul
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" 2>nul
+```
+
+Memory and system stores (LSASS, SAM, LSA secrets, DPAPI, NTDS) → [[0.7 cred_harvesting]].
+
+---
+
+## 2. Password Reuse — Try It Everywhere
+
+People reuse passwords constantly — the DB password is frequently also a system user's, or root's.
+
+```bash
+# ── TARGET MACHINE ────────────────────────────────────────────
+su -                          # root (needs a TTY — stabilise first)
+su <user>                     # each real user from /etc/passwd
+sudo -l                       # as the sudo password
+
+# ── ATTACKER MACHINE ──────────────────────────────────────────
+ssh <user>@TARGET_IP
+nxc smb <subnet>/24 -u <user> -p '<pass>'           # Windows / domain — where else does it work?
+nxc winrm <target> -u <user> -p '<pass>'
+```
+
+> **App-admin ≠ system-root.** A database or web-app account called `admin` means nothing at OS level — but its _password_ might.
+
+---
+
+## 3. Identifying the Hash
+
+```bash
+# ── ATTACKER MACHINE ──────────────────────────────────────────
+hashcat --identify hash.txt         # suggests mode numbers
+nth --text '<hash>'                 # name-that-hash — alternative identifier
+```
+
+### `/etc/shadow` prefixes
+
+|Prefix|Algorithm|hashcat `-m`|John `--format`|
+|---|---|---|---|
+|`$1$`|md5crypt|500|`md5crypt`|
+|`$2a$` / `$2b$` / `$2y$`|bcrypt|3200|`bcrypt`|
+|`$5$`|sha256crypt|7400|`sha256crypt`|
+|`$6$`|sha512crypt|1800|`sha512crypt`|
+|`$y$`|yescrypt|❌ not supported|`crypt` (uses the system's libcrypt)|
+
+> **Modern Debian/Ubuntu/Kali use yescrypt (`$y$`).** hashcat can't crack it — use `john --format=crypt`.
+
+### Windows / AD hashes — the three "hash" types (don't mix them up)
+
+|Type|Where it comes from|Crack|Pass-the-hash?|
+|---|---|---|---|
+|**NT hash**|SAM, LSASS, NTDS (stored)|`-m 1000`|✅ yes|
+|**NetNTLMv2**|Captured on the network (Responder, coercion)|`-m 5600`|❌ crack only|
+|**DCC2 / MSCacheV2**|Cached domain logons (`$DCC2$`)|`-m 2100`|❌ crack only|
+
+Kerberos: Kerberoast `-m 13100` · AS-REP roast `-m 18200`.
+
+### Salted vs unsalted
+
+- **Salted** (shadow, bcrypt, DCC2) — each hash must be cracked individually; lookup tables don't help.
+- **Unsalted** (raw MD5/SHA1/SHA256, NT) — try online lookup first.
 
 |Site|Notes|
 |---|---|
 |[crackstation.net](https://crackstation.net/)|MD5, SHA-1, SHA-256, NTLM, LM|
 |[hashes.com](https://hashes.com/)|Large database, many algorithms|
 
+> **Never paste client hashes into public sites on a real engagement** — that's leaking client data. Fine for labs.
+
 ---
 
-## Hashcat
+## 4. Cracking
 
-GPU-accelerated — much faster than John for raw hashes.
+### Hashcat
 
-See [[hashcat.md]] for full mode table.
+GPU-accelerated — the fast option for most raw hashes. Full mode table → [[hashcat]].
 
 ```bash
-# Dictionary attack
-hashcat -m <mode> -a 0 <hashfile> <wordlist>
+# ── ATTACKER MACHINE ──────────────────────────────────────────
+hashcat -m <mode> -a 0 hash.txt /usr/share/wordlists/rockyou.txt
 
-# Example: SHA-256
-hashcat -m 1400 -a 0 hash.txt /usr/share/wordlists/rockyou.txt
+# with rules (capitalise, append digits, leetspeak…)
+hashcat -m 1800 -a 0 hash.txt rockyou.txt -r /usr/share/hashcat/rules/best64.rule
 
-# With rules (applies mutations: capitalise, append numbers, etc.)
-hashcat -m 1400 -a 0 hash.txt rockyou.txt -r /usr/share/hashcat/rules/best64.rule
-
-# Show results after session
-hashcat -m 1400 hash.txt --show
+# show what's already cracked
+hashcat -m 1800 hash.txt --show
 ```
 
----
+### John the Ripper
 
-## John the Ripper
-
-Better than Hashcat for formats that need preprocessing (shadow files, zip archives, SSH keys).
+Better for formats that need preprocessing (shadow files, archives, SSH keys, KeePass) and for yescrypt. Full reference → [[johntheripper]].
 
 ```bash
-# Basic dictionary attack
-john --wordlist=/usr/share/wordlists/rockyou.txt <hashfile>
-
-# Specify format explicitly
-john --format=sha256 --wordlist=rockyou.txt hash.txt
-
-# Single crack mode — mutates the username to guess the password
-# Prefix hash with username: mike:1efee03cdcb96d90ad48ccc7b8666033
-john --single --format=raw-md5 hash.txt
-
-# Show cracked passwords
+# ── ATTACKER MACHINE ──────────────────────────────────────────
+john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
+john --format=raw-md5 --wordlist=rockyou.txt hash.txt
+john --single --format=raw-md5 hash.txt        # mutates usernames — needs "user:hash" lines
 john --show hash.txt
-
-# Custom rules (defined in /etc/john/john.conf)
-john --wordlist=rockyou.txt --rule=PoloPassword hash.txt
 ```
 
-### Cracking /etc/shadow
+#### /etc/shadow
 
-John needs both `/etc/passwd` and `/etc/shadow` — combine them with `unshadow`:
+John needs `/etc/passwd` and `/etc/shadow` merged:
 
 ```bash
-unshadow /etc/passwd /etc/shadow > combined.txt
+# ── ATTACKER MACHINE — after copying both files back ──────────
+unshadow passwd shadow > combined.txt
 john --wordlist=/usr/share/wordlists/rockyou.txt combined.txt
+#   yescrypt ($y$)?  add --format=crypt
 ```
 
-### Cracking Archives and Keys
+#### Archives, keys and vaults — the `*2john` helpers
+
+Each helper converts a file into a crackable hash line:
 
 ```bash
-# Zip
-zip2john archive.zip > zip.hash
-john --wordlist=rockyou.txt zip.hash
-
-# RAR
-rar2john archive.rar > rar.hash
-john --wordlist=rockyou.txt rar.hash
-
-# SSH private key passphrase
-ssh2john id_rsa > ssh.hash
-john --wordlist=rockyou.txt ssh.hash
+# ── ATTACKER MACHINE ──────────────────────────────────────────
+zip2john archive.zip     > zip.hash
+rar2john archive.rar     > rar.hash
+ssh2john id_rsa          > ssh.hash         # passphrase-protected SSH key
+keepass2john vault.kdbx  > kp.hash
+john --wordlist=rockyou.txt <file>.hash
 ```
+
+> **Is my SSH key encrypted?** Old PEM keys show `Proc-Type: 4,ENCRYPTED`. New `BEGIN OPENSSH PRIVATE KEY` keys look the same either way — just try `ssh -i`; if it asks for a passphrase, it's encrypted → `ssh2john`. Using keys → [[ssh]].
 
 ---
 
-## SSH Key Abuse
+## 5. Online Brute Force — Hydra
 
-### Find Private Keys
-
-```bash
-find /home -name "id_rsa" 2>/dev/null
-find /root -name "id_rsa" 2>/dev/null
-# Also check: id_ecdsa, id_ed25519
-```
-
-### Use a Found Key
+Guessing passwords against a live service. **Slow, noisy, and can lock accounts** — check the lockout policy first on Windows/AD ([[0.2 breaching]]), and prefer spraying a few likely passwords over a full wordlist. Full syntax → [[hydra]].
 
 ```bash
-# Fix permissions — SSH refuses keys that are too open
-chmod 600 id_rsa
-
-# Attempt direct login
-ssh -i id_rsa <user>@<target>
-```
-
-### Crack an Encrypted Key
-
-An encrypted key starts with `Proc-Type: 4,ENCRYPTED` or `BEGIN OPENSSH PRIVATE KEY` with encryption metadata.
-
-```bash
-ssh2john id_rsa > ssh.hash
-john --wordlist=rockyou.txt ssh.hash
-```
-
-### Test Key Reuse
-
-Found a private key? Try it against all local users and any other internal hosts you can reach.
-
-```bash
-ssh -i id_rsa user2@localhost
-ssh -i id_rsa <user>@<internal-host>
-```
-
-### Backdoor via authorized_keys
-
-If you have write access to `~/.ssh/authorized_keys` on the target:
-
-```bash
-# Generate your own keypair
-ssh-keygen -t rsa -b 4096 -f backdoor_key
-
-# Append your public key to target's authorized_keys
-echo "<contents of backdoor_key.pub>" >> /home/<user>/.ssh/authorized_keys
-
-# Login
-ssh -i backdoor_key <user>@<target>
-```
-
----
-
-## Brute Force — Hydra
-
-See [[11-CHEATSHEETS/hydra]] for full syntax reference.
-
-```bash
-# SSH
-hydra -l <user> -P rockyou.txt ssh://<target>
-
-# FTP
+# ── ATTACKER MACHINE ──────────────────────────────────────────
+hydra -l <user> -P rockyou.txt ssh://<target> -t 4      # -t 4: SSH dislikes many parallel tasks
 hydra -l <user> -P rockyou.txt ftp://<target>
+hydra -L users.txt -P passwords.txt ssh://<target>
 
-# HTTP POST login form
+# HTTP POST login form — F= is the text shown on a FAILED login
 hydra -l admin -P rockyou.txt <target> \
-  http-post-form "/login:username=^USER^&password=^PASS^:Invalid credentials"
-
-# Multiple users from file
-hydra -L users.txt -P rockyou.txt ssh://<target>
+  http-post-form "/login:username=^USER^&password=^PASS^:F=Invalid credentials"
 ```
+
+---
+
+## Exam Tips (CPTS / OSCP)
+
+- **Read configs before cracking anything** — a plaintext DB password is faster than any wordlist.
+- **Every password gets tried everywhere** — `su`, SSH, `sudo -l`, SMB/WinRM across the subnet.
+- **Know your three Windows hash types** — only NT hashes can be passed.
+- **yescrypt (`$y$`) → John `--format=crypt`**, not hashcat.
+- **Keep a running creds table** (user · secret · type · where found · where it works). It drives lateral movement and becomes a report appendix.
+- **Hydra last, and gently** — lockouts can end your access (and on a real test, annoy the client).

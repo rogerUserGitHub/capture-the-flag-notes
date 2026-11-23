@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "453a8f18f47f3ed6",
+        "id": "7157d5aac4087408",
         "type": "tabs",
         "children": [
           {
-            "id": "79e816c0e2e838d7",
+            "id": "003f6650a9ddad08",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "12-LABS/06 SilentMonitor.md.md",
+                "file": "03-ENUMERATION/enumeration.md.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "06 SilentMonitor.md"
+              "title": "enumeration.md"
             }
           }
         ]
@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "search",
+                "query": "find file",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -71,7 +71,10 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
               "icon": "lucide-bookmark",
               "title": "Bookmarks"
             }
@@ -80,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 234.5
+    "width": 231.7421875
   },
   "right": {
     "id": "33607da0ad2a97f0",
@@ -182,35 +185,36 @@
       "bases:Create new base": false
     }
   },
-  "active": "79e816c0e2e838d7",
+  "active": "003f6650a9ddad08",
   "lastOpenFiles": [
-    "12-LABS/07 VoltLabs.md",
-    "Untitled.canvas",
-    "13 - eJPT/05 - Decision Trees.md",
-    "13 - eJPT/04 - Windows Checklist.md",
-    "13 - eJPT/03 - Linux Checklist.md",
-    "13 - eJPT/01 - Network Map.md",
-    "13 - eJPT/00 - Exam Strategy.md",
-    "13 - eJPT/06 - Pivoting Setup.md",
-    "13 - eJPT/02 - Credential Tracker.md",
-    "11-CHEATSHEETS/metasploit_enumeration.md.md",
-    "05-POST-EXPLOITATION/index.md.md",
-    "04-EXPLOITATION/web.md.md",
-    "03-ENUMERATION/web_enumeration.md.md",
-    "03-ENUMERATION/enumeration.md.md",
-    "02-RECON/index.md.md",
-    "01-METHODOLOGY/flow.md.md",
-    "00-START-HERE/index.md.md",
-    "04-EXPLOITATION/server.md.md",
-    "11-CHEATSHEETS/burpsuite.md.md",
-    "09-ACTIVE-DIRECTORY/index.md.md",
-    "11-CHEATSHEETS/hashcat.md.md",
-    "08-PIVOTING/index.md.md",
-    "11-CHEATSHEETS/nmap.md.md",
-    "12-LABS/04 Capstone.md.md",
-    "12-LABS/02 Recruit.md.md",
-    "06-PRIVESC/windows.md.md",
+    "11-CHEATSHEETS/shells.md.md",
     "06-PRIVESC/linux.md.md",
+    "03-ENUMERATION/web_enumeration.md.md",
+    "11-CHEATSHEETS/searchsploit.md",
+    "13 - eJPT/03 - Linux Checklist.md",
+    "14 - PT1/01-report writing.md",
+    "09-ACTIVE-DIRECTORY/0.8 lateral_movement.md",
+    "09-ACTIVE-DIRECTORY/0.7 cred_harvesting.md.md",
+    "09-ACTIVE-DIRECTORY/0.4 enumeruation_authenticated.md.md",
+    "09-ACTIVE-DIRECTORY/0.3 enumeration.md.md",
+    "09-ACTIVE-DIRECTORY/0.2 breaching.md.md",
+    "04-EXPLOITATION/web.md.md",
+    "03-ENUMERATION/enumeration.md.md",
+    "05-POST-EXPLOITATION/index.md.md",
+    "07-CREDENTIALS/index.md.md",
+    "10-CRYPTO/index.md.md",
+    "11-CHEATSHEETS/ssh.md.md",
+    "11-CHEATSHEETS/hydra.md.md",
+    "04-EXPLOITATION/server.md.md",
+    "01-METHODOLOGY/flow.md.md",
+    "13 - eJPT/05 - Decision Trees.md",
+    "11-CHEATSHEETS/metasploit-post.md",
+    "11-CHEATSHEETS/metasploit.md",
+    "11-CHEATSHEETS/johntheripper.md.md",
+    "11-CHEATSHEETS/peas.md.md",
+    "2026-11-21.md",
+    "14 - PT1",
+    "Untitled.canvas",
     "13 - eJPT",
     "00-START-HERE/Untitled",
     "11-CHEATSHEETS",
@@ -219,7 +223,6 @@
     "12-LABS",
     "10-CRYPTO",
     "08-CHEATSHEETS",
-    "08-PIVOTING",
-    "07-CREDENTIALS"
+    "08-PIVOTING"
   ]
 }

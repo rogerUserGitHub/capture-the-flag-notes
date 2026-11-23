@@ -44,7 +44,7 @@ Follow this order. Don't skip phases — missing enum causes rabbit holes later.
 - Service and version scan on discovered ports (`-sC -sV`)
 - UDP scan if TCP yields nothing useful (`-sU --top-ports 100`)
 - Save all output: `nmap -sC -sV -p- -oA full_scan <target>`
-- See [[nmap.md]]
+- See [[nmap]]
 
 ### Enumeration
 
