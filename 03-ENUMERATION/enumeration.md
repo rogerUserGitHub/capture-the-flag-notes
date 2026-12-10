@@ -43,21 +43,34 @@ Full flag reference → [[nmap]]. Run Nmap with `sudo`: as root its default is t
 # ── ATTACKER MACHINE ──────────────────────────────────────────
 # 0. Given a range, not a single IP? Find live hosts first
 sudo nmap -sn 10.129.2.0/24 -oA hosts
+#   none/few answer? ping may be blocked → probe common ports instead:
+sudo nmap -sn -PS22,80,135,443,445,3389 -PA80 10.129.2.0/24 -oA hosts
 
 # 1. Every TCP port — common-port scans miss services on odd ports
 sudo nmap -p- --min-rate 1000 -T4 -oA ports <target>
+#   "Host seems down" or 0 open ports? → the host blocks ping (typical for Windows): add -Pn
+sudo nmap -p- --min-rate 1000 -T4 -Pn -oA ports <target>
 #   pull the open ports into a comma list:
 ports=$(grep -oP '\d+/open' ports.gnmap | cut -d/ -f1 | paste -sd,); echo $ports
 
-# 2. Scripts + versions on ONLY those ports
+# 2. Scripts + versions on ONLY those ports (add -Pn again if step 1 needed it)
 sudo nmap -sC -sV -p $ports -oA services <target>
+#   want the OS guess too? -A = -sC -sV -O --traceroute (OS info only, NOT more ports)
+sudo nmap -A -p $ports -oA services <target>
 
-# 3. UDP top ports — slow, but SNMP/DNS/TFTP live here
+# 3. UDP top ports — slow, but SNMP/DNS/TFTP/IPMI live here (run it while you work on TCP)
 sudo nmap -sU --top-ports 100 -oA udp <target>
 
-# 4. Known-vuln check on interesting services (NSE "vuln" category)
+# 4. Odd results? (filtered · tcpwrapped · "?" / unknown service)
+sudo nmap -sV --version-intensity 9 -p <port> <target>   # try harder to identify the service
+nc -nv <target> <port>                                   # read the banner yourself
+#   filtered ports → playbook in [[nmap]] §5
+
+# 5. Known-vuln check on interesting services (NSE "vuln" category)
 sudo nmap -sV --script vuln -p <port> -oA vuln <target>
 ```
+
+> **Exam order:** start step 1 straight away, and start UDP (step 3) in a second terminal while you enumerate the first TCP results. **Through a pivot / SOCKS proxy (CPTS)** use `-sT -Pn`: SYN and ping scans don't pass through a proxy. **OSCP:** Nmap and its scripts are fine. Read what a `vuln` script reports and **confirm it by hand**: a script result alone isn't proof.
 
 |Flag|Meaning|
 |---|---|

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "12-LABS/HTB/02 Information Gathering - Web Edition/skills_assessment.md",
+                "file": "11-CHEATSHEETS/hashcat.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "skills_assessment"
+              "title": "hashcat"
             }
           }
         ]
@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "chmod 600",
+                "query": "find /",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 231.7421875
+    "width": 261.5078125
   },
   "right": {
     "id": "33607da0ad2a97f0",
@@ -187,42 +187,42 @@
   },
   "active": "003f6650a9ddad08",
   "lastOpenFiles": [
-    "03-ENUMERATION/web_enumeration.md.md",
-    "12-LABS/HTB/02 Information Gathering - Web Edition/skills_assessment.md",
+    "11-CHEATSHEETS/cewl.md",
+    "11-CHEATSHEETS/hashcat.md",
+    "11-CHEATSHEETS/curl.md.md",
+    "11-CHEATSHEETS/johntheripper.md.md",
+    "11-CHEATSHEETS/hydra.md",
+    "11-CHEATSHEETS/metasploit_msfvenom.md",
+    "11-CHEATSHEETS/metasploit.md",
+    "11-CHEATSHEETS/metasploit_post.md",
+    "11-CHEATSHEETS/metasploit_enumeration.md",
+    "06-PRIVESC/linux.md",
+    "11-CHEATSHEETS/shells.md",
+    "11-CHEATSHEETS/ssh.md",
+    "06-PRIVESC/windows.md",
+    "05-POST-EXPLOITATION/index.md",
+    "04-EXPLOITATION/server.md",
+    "11-CHEATSHEETS/file_transfers.md",
+    "11-CHEATSHEETS/searchsploit.md",
+    "03-ENUMERATION/enumeration.md",
+    "13 - eJPT/03 - Linux Checklist.md",
+    "09-ACTIVE-DIRECTORY/0.2 breaching.md.md",
+    "09-ACTIVE-DIRECTORY/0.1 concepts.md.md",
+    "09-ACTIVE-DIRECTORY/0.0 index.md.md",
+    "13 - eJPT/00 - Exam Strategy.md",
+    "13 - eJPT/01 - Network Map.md",
+    "13 - eJPT/02 - Credential Tracker.md",
+    "13 - eJPT/04 - Windows Checklist.md",
+    "12-LABS/HTB/03 Shells & Payloads",
     "12-LABS/HTB/02 Information Gathering - Web Edition",
-    "02-RECON/index.md.md",
-    "03-ENUMERATION/enumeration.md.md",
-    "11-CHEATSHEETS/gobuster.md.md",
-    "11-CHEATSHEETS/file_transfer.md.md",
-    "15 - Reporting/reporting.md.md",
-    "metasploit_enumeration.md",
     "15 - Reporting",
-    "2026-11-21.md",
-    "2026-11-09.md",
-    "06-PRIVESC.md",
-    "05-POST-EXPLOITATION.md",
-    "04-EXPLOITATION-WEB.md",
-    "03-ENUMERATION.md",
-    "01-network-map.md",
-    "12-LABS/HTB/01 Footprinting/hard.md.md",
-    "12-LABS/HTB/01 Footprinting/medium.md.md",
-    "12-LABS/HTB/01 Footprinting/easy.md.md",
-    "12-LABS/03 Support.md.md",
     "12-LABS/HTB/01 Footprinting",
     "12-LABS/HTB",
-    "12-LABS/02 Recruit.md.md",
-    "12-LABS/01 RecruitX.md.md",
-    "06-PRIVESC/linux.md.md",
-    "04-EXPLOITATION/server.md.md",
-    "05-POST-EXPLOITATION/index.md.md",
-    "12-LABS/07 VoltLabs.md",
-    "13 - eJPT/03 - Linux Checklist.md",
     "14 - PT1",
     "Untitled.canvas",
     "13 - eJPT",
     "00-START-HERE/Untitled",
     "11-CHEATSHEETS",
-    "09-ACTIVE-DIRECTORY",
-    "05-POST-EXPLOITATION"
+    "09-ACTIVE-DIRECTORY"
   ]
 }

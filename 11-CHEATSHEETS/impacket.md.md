@@ -1,6 +1,6 @@
 # Impacket — Command Cheatsheet
 
-Pure syntax reference for the Impacket tools you reach for in AD. Prose and theory live in [[index]] (09 — Active Directory); this is for exam-time lookup.
+Pure syntax reference for the Impacket tools you reach for in AD. Prose and theory live in [[05-POST-EXPLOITATION/index]] (09 — Active Directory); this is for exam-time lookup.
 
 > Tools may be installed as `tool.py` (e.g. `smbclient.py`) or `impacket-tool` (e.g. `impacket-smbclient`) depending on the box. Both are shown where it matters.
 
@@ -163,4 +163,4 @@ lookupsid.py <domain>/'guest':''@<dc-ip>                  # try null/guest
 - **Password has special characters?** Single-quote it: `'P@ss!word'`. For `@` inside a password, use the `-hashes` form or URL-encode.
 - **`-dc-ip` matters for Kerberos** — your attacker box usually can't resolve the domain's DNS, so tell the tool where the KDC is.
 - **`psexec` = SYSTEM but loud; `wmiexec` = quieter**. If AV/EDR is a worry, prefer `wmiexec`/`atexec`.
-- See [[index]] for the full AD attack chain and [[hashcat]] for cracking detail.
+- See [[05-POST-EXPLOITATION/index]] for the full AD attack chain and [[hashcat]] for cracking detail.

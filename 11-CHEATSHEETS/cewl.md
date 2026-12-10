@@ -1,5 +1,7 @@
 # CeWL - Custom Wordlist Generator
 
+> **Contents** [[#Common Examples]] · [[#Flag Reference]] · [[#Next — Mutate with Rules]] · [[#Combining CeWL with Hydra|+ Hydra]] · [[#Combining CeWL with ffuf|+ ffuf]] · [[#Exam Tips (OSCP / CPTS)|Exam Tips]]
+
 ## What is CeWL?
 
 CeWL (Custom Word List Generator) is a tool that spiders a target website and generates a wordlist from the words it finds on the pages. The idea is that people often use passwords related to their organisation, product names, or content on their own website — so a wordlist built from the target's own content is often more effective than a generic one like rockyou.txt.
@@ -76,9 +78,24 @@ cewl http://<target> --follow-redirect -w wordlist.txt
 
 ---
 
+## Next — Mutate with Rules
+
+Raw CeWL words rarely meet a password policy (`inlanefreight` vs `Inlanefreight2024!`). Lowercase them, then add capitals, years and symbols with hashcat rules:
+
+```bash
+# ── ATTACKER MACHINE ──────────────────────────────────────────
+# 1. Collect, lowercase
+cewl http://<target> -d 4 -m 6 --lowercase -w cewl.list
+# 2. Mutate (best64 or your own custom.rule)
+hashcat cewl.list -r /usr/share/hashcat/rules/best64.rule --stdout | sort -u > cewl_mut.list
+# 3. Use cewl_mut.list for cracking or brute force
+```
+
+Writing your own rules, filtering to the password policy → [[hashcat]] (Custom Wordlists & Rules).
+
 ## Combining CeWL with Hydra
 
-The most common eJPT use case — generate a site-specific wordlist, then brute force the login:
+Generate a site-specific wordlist, then brute force the login:
 
 ```bash
 # Step 1 — generate wordlist from target
@@ -109,11 +126,13 @@ ffuf -w cewl_wordlist.txt:W2 -w users.txt:W1 \
 
 ---
 
-## eJPT Tips
+## Exam Tips (OSCP / CPTS)
 
 - **Always save to a file** — terminal output is hard to pipe cleanly into other tools.
-- **Increase `-m` to 6 or 7** — shorter words are often common English words that aren't useful as passwords. Longer words from the site are far more likely to be company/product-specific passwords.
-- **`--with-numbers` matters** — version numbers, years, and product codes on a site (e.g. `Product2024`, `v3.1`) are exactly what people use as passwords.
-- **Use `-e` for usernames** — emails scraped from the site give you a ready username list to feed into Hydra or ffuf alongside the password wordlist.
-- **Combine with rockyou.txt** — if CeWL doesn't crack it, fall back to rockyou. CeWL first because it's fast and targeted; rockyou as a fallback because it's comprehensive.
-- **Authenticated pages have richer content** — if you have any credentials (even low-privilege), crawl the authenticated pages with `-H "Cookie: ..."` for a better wordlist.
+- **Increase `-m` to 6 or 7** — shorter words are mostly common English. Longer words are far more likely to be company/product-specific.
+- **`--with-numbers` matters** — years and product codes on a site (`Product2024`) are what people use as passwords.
+- **Use `-e` for usernames** — emails scraped from the site give you a username list for Hydra, ffuf or password spraying.
+- **Mutate before you use it** — raw words + `best64.rule` or a custom rule catches `Company2024!`.
+- **CeWL first, rockyou as fallback** — targeted list is fast; rockyou is comprehensive.
+- **Authenticated pages have richer content** — with any login, crawl with `-H "Cookie: ..."` for a better list.
+- **Online brute force is slow and noisy:** keep the list short (hundreds, not millions), and check the lockout policy first. **CPTS (AD):** spray one password across all users, don't hammer one user.

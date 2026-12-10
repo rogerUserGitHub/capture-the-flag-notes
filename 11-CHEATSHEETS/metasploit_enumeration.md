@@ -2,7 +2,7 @@
 
 Metasploit's auxiliary scanner modules for enumerating services. This is the **msfconsole route** — for the standalone-tool equivalents (enum4linux, snmpwalk, smbclient etc.) see [[enumeration]].
 
-> **When to use MSF over standalone tools:** when you want results stored in the database and queryable across many hosts (`db_nmap` → `hosts -R` → run a scanner against everything at once). For a single service on a single host, the standalone tool is usually faster. See [[metasploit_pre]] for the full database/workspace workflow.
+> **When to use MSF over standalone tools:** when you want results stored in the database and queryable across many hosts (`db_nmap` → `hosts -R` → run a scanner against everything at once). For a single service on a single host, the standalone tool is usually faster. See [[metasploit]] for the full database/workspace workflow.
 
 ---
 
@@ -54,7 +54,7 @@ creds                         # any credentials found
 vulns                         # any vulnerabilities flagged
 ```
 
-See [[metasploit_pre]] for full database setup and workspace management.
+See [[metasploit]] for full database setup and workspace management.
 
 ---
 

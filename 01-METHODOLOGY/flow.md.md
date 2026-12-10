@@ -56,7 +56,7 @@ Follow this order. Don't skip phases — missing enum causes rabbit holes later.
 - **SMTP (25):** `VRFY` username enumeration
 - **Databases (3306/1433/5432/6379/27017):** try blank/default credentials, check for unauthenticated access
 - Run `searchsploit <service> <version>` on every version found
-- See [[enumeration.md]]
+- See [[enumeration]]
 
 ### Exploitation
 
@@ -66,7 +66,7 @@ Follow this order. Don't skip phases — missing enum causes rabbit holes later.
 - Use `msfvenom` to generate payloads when no exploit module exists
 - Brute force logins with Hydra or ffuf — use CeWL to generate site-specific wordlists first
 - Crack any hashes found during enum
-- See [[web.md]], [[server.md]]
+- See [[web]], [[server]]
 
 ### Post-Exploitation
 
@@ -75,7 +75,7 @@ Follow this order. Don't skip phases — missing enum causes rabbit holes later.
 - Harvest credentials — shell history, env vars, config files, SSH keys
 - Transfer and run linpeas/winpeas
 - Check for other internal hosts and services (`ss -tulpn`, `arp -a`, `cat /etc/hosts`)
-- See [[05-POST-EXPLOITATION/index.md|index.md]]
+- See [[05-POST-EXPLOITATION/index|index.md]]
 
 ### Privesc
 
@@ -83,7 +83,7 @@ Follow this order. Don't skip phases — missing enum causes rabbit holes later.
 - **Linux:** `sudo -l`, SUID binaries, cron jobs, writable paths, kernel version, weak file permissions, credentials in files
 - **Windows:** `whoami /priv`, unquoted service paths, AlwaysInstallElevated, stored credentials, unpatched local CVEs
 - Check [GTFOBins](https://gtfobins.github.io/) for SUID/sudo abuse
-- See [[linux.md]]
+- See [[linux]]
 
 ### Pivot
 

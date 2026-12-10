@@ -162,12 +162,10 @@ Found a domain name (redirect, certificate, page content, DNS)? Add it to `/etc/
 > inlanefreight.htb ──► web1337.inlanefreight.htb ──► dev.web1337.inlanefreight.htb ──► …
 
 ```
-
 ### Subdomain Enumeration (DNS)
 
 Only works when there's a **DNS server** to ask.
 
-```bash
 # ── ATTACKER MACHINE ──────────────────────────────────────────
 gobuster dns -d inlanefreight.htb \
   -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt \

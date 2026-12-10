@@ -35,13 +35,41 @@ Two things to internalise before you start:
 
 ```powershell
 # ── TARGET MACHINE (cmd) ──────────────────────────────────────
+
+# Privileges + groups: SeImpersonate → Potato · SeBackup → SAM dump · Administrators + Medium = UAC
 whoami /all
+
+# Saved credentials → runas /savecred
 cmdkey /list
+
+# AlwaysInstallElevated: BOTH must be 0x1 → malicious MSI runs as SYSTEM
 reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated 2>nul
 reg query HKCU\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated 2>nul
+
+# AutoLogon: DefaultPassword in plaintext
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" 2>nul | findstr /i "DefaultUserName DefaultPassword AutoAdminLogon"
+
+# PowerShell history (yours): passwords typed into commands
 type %APPDATA%\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt 2>nul
+# PowerShell history of ALL users (readable ones)
+dir /s /b C:\Users\*ConsoleHost_history.txt 2>nul
+
+# Unattended-install files: often hold the local admin password (base64)
+dir /s /b C:\Windows\Panther\Unattend.xml C:\Windows\Panther\Unattend\Unattend.xml C:\Windows\System32\sysprep\*.xml 2>nul
+
+# Passwords in web/app configs (DB creds → reuse)
+findstr /si /m "password" C:\inetpub\*.config C:\inetpub\*.xml C:\xampp\*.php 2>nul
+
+# Non-default folders in C:\ (custom apps, scripts, backups)
+dir C:\
+
+# Scheduled tasks: SYSTEM task + writable "Task To Run" → replace the script
 schtasks /query /fo LIST /v | findstr /i "TaskName Run.As.User Task.To.Run"
+
+# Services listening only on 127.0.0.1 → tunnel to them
+netstat -ano | findstr LISTENING
+
+# OS build + patches → copy back, run WES-NG (last resort: kernel exploits)
 systeminfo > C:\Windows\Temp\systeminfo.txt
 ```
 

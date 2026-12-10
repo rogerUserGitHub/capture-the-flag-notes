@@ -44,14 +44,14 @@ searchsploit --nmap services.xml          # one command for all -sV results
 
 ### Reading the results
 
-| Part                                   | Tells you                                                                                                                                   |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Title                                  | Product, affected version(s), what it does                                                                                                  |
-| `remote` / `local` / `webapps` / `dos` | **remote** = over the network · **local** = privesc (needs a shell first) · **webapps** = web application · **dos** = crashes things (skip) |
-| `.py` / `.rb` / `.c` / `.txt` …        | Language — `.txt` is usually manual steps, not code                                                                                         |
-| `(Metasploit)`                         | A Metasploit module — ⚠️ OSCP Metasploit limit                                                                                              |
-| `(Authenticated)`                      | Needs valid credentials first                                                                                                               |
-| Number (`49757`)                       | The **EDB-ID** — use it with `-x` / `-m` / `-p`                                                                                             |
+|Part|Tells you|
+|---|---|
+|Title|Product, affected version(s), what it does|
+|`remote` / `local` / `webapps` / `dos`|**remote** = over the network · **local** = privesc (needs a shell first) · **webapps** = web application · **dos** = crashes things (skip)|
+|`.py` / `.rb` / `.c` / `.txt` …|Language — `.txt` is usually manual steps, not code|
+|`(Metasploit)`|A Metasploit module — ⚠️ OSCP Metasploit limit|
+|`(Authenticated)`|Needs valid credentials first|
+|Number (`49757`)|The **EDB-ID** — use it with `-x` / `-m` / `-p`|
 
 > **Versions are often written as ranges or with `<`:** `Apache 2.4.49 - Path Traversal`, `Sudo < 1.8.28`. Search wider (`apache 2.4`) and read the titles yourself.
 
@@ -174,7 +174,7 @@ pip install requests pwntools
 ### Ruby / Perl / Bash / PHP
 
 ```bash
-ruby exploit.rb <args>      # ⚠️ if it starts "class MetasploitModule", it's an MSF module, not a script
+ruby exploit.rb <args>      # ⚠️ if it starts "class MetasploitModule", it's an MSF module, not a script → §6
 perl exploit.pl <args>
 bash exploit.sh <args>      # or: chmod +x exploit.sh && ./exploit.sh
 php exploit.php <args>
@@ -207,7 +207,67 @@ Not code — written steps, an HTTP request to send, or a URL to visit. Follow t
 
 ---
 
-## 6. Before You Press Enter
+## 6. Exploit-DB → Metasploit (custom modules)
+
+A `.rb` file that starts with `class MetasploitModule` can't be run with `ruby`. It has to be loaded **into** Metasploit. Many are already bundled (`search edb:<id>` in msfconsole); if not, add it yourself.
+
+> ⚠️ **OSCP:** using it counts as your one Metasploit machine (see Exam status).
+
+Metasploit loads extra modules from **`~/.msf4/modules/`**, laid out like its own tree (`exploits/`, `auxiliary/`, `post/` …).
+
+```bash
+# ── ATTACKER MACHINE ──────────────────────────────────────────
+
+# Already bundled in MSF? Check first (inside msfconsole)
+#   e.g. search edb:50064
+search edb:<edb-id>
+
+# Not bundled → copy the module out of Exploit-DB
+#   e.g. searchsploit -m 50064        → ./50064.rb
+searchsploit -m <edb-id>
+
+# Make a folder for custom modules (once)
+#   e.g. mkdir -p ~/.msf4/modules/exploits/custom
+mkdir -p ~/.msf4/modules/exploits/<folder>
+
+# Put the module in place
+#   e.g. mv 50064.rb ~/.msf4/modules/exploits/custom/
+mv <edb-id>.rb ~/.msf4/modules/exploits/<folder>/
+```
+
+```
+# ── msfconsole ────────────────────────────────────────────────
+
+# Pick up new modules without restarting
+#   e.g. reload_all
+reload_all
+
+# Load it: folder under exploits/ + file name without .rb
+#   e.g. use exploit/custom/50064
+use exploit/<folder>/<edb-id>
+
+# What it does, what it needs, what to set
+#   e.g. info · show options · show payloads
+info
+show options
+```
+
+**Read the `.rb` before running it** (same rule as §3). The useful parts:
+
+|Look for in the `.rb`|Tells you|
+|---|---|
+|`'Name'`, `'Description'`|What it exploits (e.g. file upload → RCE)|
+|`register_options(...)`|The options you must set (`USERNAME`, `PASSWORD`, `TARGETURI` …) and their **defaults**|
+|`include Msf::Exploit::Remote::HttpClient`|Adds `RHOSTS`, `RPORT`, `VHOST`, `SSL`|
+|`'DefaultOptions' => {'PAYLOAD' => …}`|Default payload — `bind_tcp` = no LHOST needed (MSF connects to the target) · `reverse_tcp` = set LHOST|
+|`def check`|If missing, `check` is "not supported" — normal|
+|`'Privileged' => false`|You'll land as the service user, not root/SYSTEM|
+
+> **Module not showing after `reload_all`?** Wrong folder (must be under `~/.msf4/modules/exploits/…`), or a Ruby error in the file — msfconsole prints load errors at startup; restart it and read them.
+
+---
+
+## 7. Before You Press Enter
 
 ```bash
 # ── ATTACKER MACHINE ──────────────────────────────────────────
@@ -221,7 +281,7 @@ ip a show tun0                 # 2. LHOST is your VPN IP — not 127.0.0.1, not 
 
 ---
 
-## 7. When It Doesn't Work
+## 8. When It Doesn't Work
 
 |Symptom|Likely cause / fix|
 |---|---|
@@ -239,7 +299,7 @@ ip a show tun0                 # 2. LHOST is your VPN IP — not 127.0.0.1, not 
 
 ---
 
-## 8. Other Sources
+## 9. Other Sources
 
 searchsploit is offline and fast, but not everything is in Exploit-DB.
 
@@ -261,5 +321,6 @@ searchsploit is offline and fast, but not everything is in Exploit-DB.
 - **Read the header first**: tested version, requirements and the example command are usually there.
 - **Change LHOST/RHOST/payload, start the listener, prove execution with `id` before a reverse shell.**
 - **OSCP: `(Metasploit)` / `class MetasploitModule` = your one Metasploit use.** Look for a `.py`/`.txt` version of the same exploit, or a GitHub port.
+- **CPTS: MSF module not bundled?** `searchsploit -m` → `~/.msf4/modules/exploits/custom/` → `reload_all` (§6).
 - **Note the EDB-ID / CVE and every change you made** — the report needs the source and the exact steps to reproduce.
 - **Before the exam:** `searchsploit -u`, and make sure `python2`, `gcc-multilib` and `mingw-w64` are installed.
