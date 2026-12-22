@@ -86,6 +86,7 @@ haiti 5f4dcc3b5aa765d61d8327deb882cf99
 |Kerberoast (TGS, RC4)|`13100`|`$krb5tgs$23$*...`|
 |AS-REP roast|`18200`|`$krb5asrep$23$...`|
 |Domain Cached Creds 2 (DCC2)|`2100`|`$DCC2$10240#user#...`|
+|BitLocker (password)|`22100`|`$bitlocker$0$...` from `bitlocker2john` (very slow)|
 
 > **Tip:** Linux `/etc/shadow` hashes start with `$N$` — that number tells you the algorithm:
 > 

@@ -94,7 +94,7 @@ Read the page in a browser, **and read its source** (`Ctrl+U`, or `curl -s http:
 - HTML comments (`<!-- TODO: remove test account … -->`), hidden form fields, usernames, email addresses.
 - Linked `.js` files: API endpoints, hardcoded keys, internal hostnames.
 - Version strings in footers, generator meta tags, and `/readme.html`, `/CHANGELOG.txt`, `/license.txt`.
-- Login pages: try **default credentials** for that product (`admin:admin`, the vendor's documented default).
+- Login pages: try **default credentials** for that product (`admin:admin`, the vendor's documented default). Look them up with `creds search <product>` → [[hydra#Default Credentials & Credential Stuffing|default creds]].
 
 **CMS + version in one line:** many CMSs add a `<meta name="generator">` tag naming the software that built the page:
 
@@ -150,22 +150,13 @@ wafw00f -l                                     # list every WAF it can detect
 
 ## Step 2 — Vhosts and Subdomains
 
-Found a domain name (redirect, certificate, page content, DNS)? Add it to `/etc/hosts`, browse by name, and look for more sites on the same server.
+Found a **domain name** (redirect, certificate, page content, DNS)? Add it to `/etc/hosts`, browse by name, and look for more sites on the same server.
 
-> [!IMPORTANT]
-> **Once a subdomain is found, repeat the loop:**
-> 1. Add it to `/etc/hosts`
-> 2. Enumerate **that** subdomain too (vhosts, dirs, crawl)
-> 3. Keep going until there are **no more results**
->
-> ```
-> inlanefreight.htb ──► web1337.inlanefreight.htb ──► dev.web1337.inlanefreight.htb ──► …
-
-```
 ### Subdomain Enumeration (DNS)
 
 Only works when there's a **DNS server** to ask.
 
+```bash
 # ── ATTACKER MACHINE ──────────────────────────────────────────
 gobuster dns -d inlanefreight.htb \
   -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt \

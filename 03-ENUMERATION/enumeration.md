@@ -752,6 +752,8 @@ nxc smb <target> -u <user> -p '<pass>' -M spider_plus
 
 `(Pwn3d!)` = local administrator → remote command execution with `psexec.py` / `smbexec.py` → [[0.8 lateral_movement]].
 
+Readable shares? Search them for passwords: what to look for, the MANSPIDER passes, Snaffler → [[credentials]] §1 _Network shares_.
+
 #### Samba config — dangerous settings
 
 You'll see these when you read `/etc/samba/smb.conf` on a compromised host, or find the file in a share. (`grep -v "#\|;" /etc/samba/smb.conf` hides the comments.) Settings under `[global]` apply to every share; each `[sharename]` block can override them.
@@ -2015,6 +2017,7 @@ Active Directory domain controllers expose it; anonymous bind sometimes dumps th
 
 ```bash
 # ── ATTACKER MACHINE ──────────────────────────────────────────
+nmap -p 389 --script ldap-rootdse <target>                     # domain name + DC hostname (defaultNamingContext, dnsHostName)
 ldapsearch -x -H ldap://<target> -s base namingcontexts       # find the base DN
 ldapsearch -x -H ldap://<target> -b "DC=domain,DC=local"      # dump (if anonymous allowed)
 ```
@@ -2025,7 +2028,7 @@ Look for: users, groups, and **description** fields (passwords are sometimes lef
 
 ## Databases
 
-Try blank and default credentials first. A database often holds the next credential — or gives command execution.
+Try blank and default credentials first (`creds search mssql` / `mysql` / `postgres` → [[hydra#Default Credentials & Credential Stuffing|default creds]]). A database often holds the next credential — or gives command execution.
 
 ### MySQL (3306)
 
@@ -2152,7 +2155,7 @@ Microsoft SQL Server is Microsoft's database, usually on Windows hosts (often do
 |**SQL authentication**|Accounts that exist only inside SQL Server, e.g. **`sa`** (the built-in admin)|_(none)_|
 |**Windows authentication**|A **local Windows** or **domain** account (checked against the SAM or the domain controller)|**`-windows-auth`**|
 
-If a password "doesn't work", try it as the other login type. Also, try 'Run As Aministrator' and try found passwords
+If a password "doesn't work", try it as the other login type. Also try 'Run as Administrator' and every password you've found.
 
 #### Step 1 — Scan it
 

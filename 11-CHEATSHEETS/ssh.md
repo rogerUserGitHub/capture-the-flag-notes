@@ -2,7 +2,9 @@
 
 SSH shows up in three roles during a test: **getting in** (with found passwords or keys), **moving files** (scp/sftp), and **tunnelling** (port forwarding for pivoting). This sheet covers all three.
 
-Related: [[credentials]] (cracking key passphrases) · [[file_transfers]] · [[pivoting]] · [[post_exploitation]] (SSH-key persistence)
+Related: [[john]] (cracking key passphrases) · [[file_transfers]] · [[pivoting]] · [[post_exploitation]] (SSH-key persistence)
+
+> **Contents** [[#Connecting]] · [[#Using a Found Private Key|Found key]] · [[#Troubleshooting a key that "should" work|Key troubleshooting]] · [[#Planting Your Own Key (persistence)|Plant key]] · [[#File Transfer over SSH|scp / sftp]] · [[#Tunnelling (pivoting basics)|Tunnelling]] · [[#Exam Tips (CPTS / OSCP)|Exam Tips]]
 
 ---
 
@@ -28,14 +30,20 @@ If you can read another user's `.ssh` directory — e.g. `/home/user/.ssh/id_rsa
 
 ```bash
 # ── TARGET MACHINE — find and read keys ───────────────────────
+# by the usual names
 find / \( -name "id_rsa" -o -name "id_ecdsa" -o -name "id_ed25519" \) 2>/dev/null
-cat /root/.ssh/id_rsa              # copy the WHOLE thing, BEGIN and END lines included
+# by CONTENT: catches keys with any name (backup.key, SSH.private…)
+grep -rlE '^-{5}BEGIN [A-Z0-9 ]*PRIVATE KEY-{5}$' /home /root /opt /var /etc /tmp 2>/dev/null
+# copy the WHOLE thing, BEGIN and END lines included
+cat /root/.ssh/id_rsa
 ```
 
 ```bash
 # ── ATTACKER MACHINE ──────────────────────────────────────────
 vim id_rsa                         # paste the key, save
 chmod 600 id_rsa                   # REQUIRED — see below
+# passphrase? prints a public key = no; "Enter passphrase" = yes → crack it ([[john]])
+ssh-keygen -yf id_rsa
 ssh -i id_rsa root@10.10.10.10
 ```
 
@@ -53,7 +61,7 @@ ssh -i id_rsa user@<internal-host>          # other hosts from known_hosts / ~/.
 |Symptom|Likely cause|Fix|
 |---|---|---|
 |`UNPROTECTED PRIVATE KEY FILE`|Key permissions too open|`chmod 600 id_rsa`|
-|`Enter passphrase for key`|Key is encrypted|`ssh2john id_rsa > h && john h` → [[credentials]]|
+|`Enter passphrase for key`|Key is encrypted|`ssh2john id_rsa > h && john --wordlist=/usr/share/wordlists/rockyou.txt h` → [[john]]|
 |`invalid format` / `error in libcrypto`|Broken copy-paste (missing line break at the end, Windows line endings)|Re-copy; ensure a newline after `-----END…-----`; `dos2unix id_rsa`|
 |`Permission denied (publickey)`|Wrong user, or key isn't in that user's `authorized_keys`|Check the comment at the end of the matching `.pub` / try other users|
 |`no matching host key type` / old `ssh-rsa` refused|Old server, modern client|`ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -i id_rsa user@host`|
