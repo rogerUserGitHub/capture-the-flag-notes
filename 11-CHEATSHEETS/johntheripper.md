@@ -1,3 +1,7 @@
+---
+aliases:
+  - john
+---
 # John the Ripper
 
 Cracks hashes and password-protected files **offline, on your own machine**. No lockouts, no noise on the target. Workflow: **identify the format → pick the mode → crack → `--show`**.
@@ -21,7 +25,7 @@ john --list=formats | tr ',' '\n' | grep -i <guess>
 |`$6$...` (`/etc/shadow`)|sha512crypt|`sha512crypt`|
 |`$y$...` (newer Debian/Ubuntu shadow)|yescrypt|`crypt`|
 |`$2y$` / `$2b$` (web app DB)|bcrypt (slow)|`bcrypt`|
-|32 hex, from SAM / `hashdump` / secretsdump|NTLM|`nt`|
+|32 hex, from SAM / `hashdump` / secretsdump ([[0.7 cred_harvesting]])|NTLM|`nt`|
 |32 hex, from a web DB|MD5|`raw-md5`|
 |`user::DOMAIN:...` (Responder)|NetNTLMv2|`netntlmv2`|
 |`$krb5tgs$23$...` (Kerberoast)|Kerberos TGS|`krb5tgs`|
@@ -109,7 +113,7 @@ john --show ssh.hash
 
 |File|Tool|
 |---|---|
-|SSH key (`id_rsa` with passphrase)|`ssh2john`|
+|SSH key (`id_rsa` with passphrase)|`ssh2john` · using the key after → [[ssh]]|
 |ZIP / RAR / 7z|`zip2john` · `rar2john` · `7z2john.pl`|
 |KeePass `.kdbx`|`keepass2john`|
 |Office doc|`office2john.py`|

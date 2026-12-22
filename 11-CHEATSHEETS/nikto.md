@@ -1,5 +1,7 @@
 # Nikto - Web Vulnerability Scanner
 
+Related: [[gobuster]] · [[web_enumeration]]
+
 ## What is Nikto?
 
 Nikto is an automated web server scanner that checks for common vulnerabilities, misconfigurations, outdated software, and dangerous files. It's noisy (not stealthy) but fast — good for a quick automated sweep of a web target.

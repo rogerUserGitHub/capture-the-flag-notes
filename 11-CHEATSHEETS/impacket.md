@@ -1,4 +1,10 @@
+---
+aliases:
+  - impacket
+---
 # Impacket — Command Cheatsheet
+
+Related: [[0.7 cred_harvesting]] · [[0.8 lateral_movement]] · [[netexec]]
 
 Pure syntax reference for the Impacket tools you reach for in AD. Prose and theory live in [[05-POST-EXPLOITATION/index]] (09 — Active Directory); this is for exam-time lookup.
 

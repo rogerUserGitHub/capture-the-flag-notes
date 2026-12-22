@@ -1,5 +1,7 @@
 # Metasploit — Enumeration & Scanning
 
+Related: [[0.8 lateral_movement]]
+
 Metasploit's auxiliary scanner modules for enumerating services. This is the **msfconsole route** — for the standalone-tool equivalents (enum4linux, snmpwalk, smbclient etc.) see [[enumeration]].
 
 > **When to use MSF over standalone tools:** when you want results stored in the database and queryable across many hosts (`db_nmap` → `hosts -R` → run a scanner against everything at once). For a single service on a single host, the standalone tool is usually faster. See [[metasploit]] for the full database/workspace workflow.
@@ -81,7 +83,7 @@ Most services with authentication have a `*_login` module — the pattern is alm
 |Redis|6379|`scanner/redis/redis_login`|
 |VNC|5900|`scanner/vnc/vnc_login`|
 |WinRM|5985|`scanner/winrm/winrm_login`|
-|RDP|3389|No MSF brute module — use hydra or crackmapexec (see RDP section)|
+|RDP|3389|No MSF brute module — use [[hydra]] or `nxc rdp` ([[netexec]]) (see RDP section)|
 
 **Two things that apply to every login module:**
 
@@ -191,7 +193,7 @@ run -j
 # or open in browser
 ```
 
-> **IIS = ASPX, not PHP.** PHP won't execute on IIS. Use `-f aspx` in msfvenom. The shell lands in the web root so it's accessible at `http://target/shell.aspx` directly.
+> **IIS = ASPX, not PHP.** PHP won't execute on IIS. Use `-f aspx` in msfvenom ([[metasploit_msfvenom]]). The shell lands in the web root so it's accessible at `http://target/shell.aspx` directly.
 
 ---
 

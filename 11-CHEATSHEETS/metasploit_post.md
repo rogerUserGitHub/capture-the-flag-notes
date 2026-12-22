@@ -1,5 +1,7 @@
 # Metasploit - Post-Exploitation (Meterpreter)
 
+Related: [[0.8 lateral_movement]]
+
 This file covers everything after a session opens. For pre-exploitation (setup, search, configure, payload selection), see [[metasploit]].
 
 > **Contents** [[#Meterpreter Implementations]] · [[#First Commands After Landing]] · [[#Situational Awareness]] · [[#File System]] · [[#Process Migration]] · [[#Privilege Escalation]] · [[#Local exploit through an existing session]] · [[#Credential Harvesting]] · [[#Extensions]] · [[#Post-Exploitation Modules]] · [[#Shell Access]] · [[#Pivoting]] · [[#Session Management from Meterpreter]] · [[#Exam Tips (OSCP / CPTS)]]
@@ -211,6 +213,8 @@ Reading the output:
 ## Credential Harvesting
 
 ### hashdump — Windows SAM Database
+
+Without Meterpreter, or for LSASS / NTDS / DPAPI → [[0.7 cred_harvesting]] · use the hashes → [[netexec]] `-H`.
 
 ```bash
 hashdump

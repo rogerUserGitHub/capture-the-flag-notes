@@ -1,5 +1,7 @@
 # Hydra - Password Brute Forcing
 
+Related: [[burpsuite]]
+
 > **Contents** [[#Hydra or NetExec?]] · [[#Basic Syntax]] · [[#Examples by Service]] ([[#FTP (21)|FTP]] · [[#SSH (22)|SSH]] · [[#HTTP login forms|HTTP forms]] · [[#RDP (3389)|RDP]] · [[#Other services]]) · [[#Useful Flag Combos]] · [[#Default Credentials & Credential Stuffing|Defaults & stuffing]] · [[#Reading the Output]] · [[#Troubleshooting]] · [[#Wordlists]] · [[#Exam Tips (OSCP / CPTS)|Exam Tips]]
 
 ## What is Hydra?

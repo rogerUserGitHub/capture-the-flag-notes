@@ -1,4 +1,11 @@
+---
+aliases:
+  - pivoting
+  - 08-PIVOTING
+---
 # 08 — Pivoting
+
+Related: [[nmap]]
 
 > **What this is about:** You've hacked one machine. But the machines you _really_ want are on an internal network your own computer can't even reach. Pivoting is how you use the machine you already own as a stepping-stone to attack the ones you can't touch directly.
 

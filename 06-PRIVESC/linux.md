@@ -1,5 +1,7 @@
 # 06a — Privilege Escalation (Linux)
 
+Related: [[searchsploit]]
+
 Privilege escalation ("privesc") means going from the low-privilege user your first shell runs as (e.g. `www-data`) to **root**, the all-powerful account (UID 0). The method never changes: **enumerate first, exploit second**. Run the Quick First Pass, note every hit, then open the matching §3 section.
 
 > **Contents**  
@@ -24,7 +26,7 @@ Privilege escalation ("privesc") means going from the low-privilege user your fi
 > 
 > - HackTricks — [Linux privesc checklist](https://book.hacktricks.wiki/en/linux-hardening/linux-privilege-escalation-checklist.html)
 > - InternalAllTheThings — [Linux privesc](https://swisskyrepo.github.io/InternalAllTheThings/redteam/escalation/linux-privilege-escalation/) (moved here from PayloadsAllTheThings — old links now point to a "moved" stub)
-> - GTFOBins — [gtfobins.github.io](https://gtfobins.github.io/) (see [[gtfobins]])
+> - GTFOBins — [gtfobins.github.io](https://gtfobins.github.io/) 
 
 ---
 
@@ -241,7 +243,7 @@ The run-as spec in parentheses matters as much as the command. **Sudo abuse is n
 
 #### Case 1 — binary is a GTFOBins "sudo" entry
 
-Recognised tool? Look it up on GTFOBins under the **sudo** filter ([[gtfobins]]) and run the one-liner.
+Recognised tool? Look it up on GTFOBins under the **sudo** filter ([gtfobins.github.io](https://gtfobins.github.io/)) and run the one-liner.
 
 ```bash
 # ── TARGET MACHINE — common one-liners ────────────────────────

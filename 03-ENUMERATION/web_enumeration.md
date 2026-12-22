@@ -1,5 +1,7 @@
 # 03b — Web Enumeration
 
+Related: [[nikto]] · [[searchsploit]] · [[burpsuite]]
+
 Run whenever **80, 443, 8080, 8443** (or any port Nmap calls `http`/`ssl/http`) is open. Web is the most common way in on both exams, so be thorough. The order: **manual checks → vhosts → directory brute force → vulnerability sweep → CMS tools**, then go through everything you found by hand. Don't skip straight to Gobuster.
 
 Flag references → [[gobuster]] · [[ffuf]] · [[curl]]. Per-port enumeration of everything else → [[enumeration]].
@@ -412,7 +414,7 @@ Nikto output is mostly **missing security headers** (HSTS, X-Content-Type-Option
 sudo nmap -p 80 --script http-enum,http-methods,http-headers <target>   # common paths, methods, headers
 ```
 
-**WMAP (Metasploit plugin):** runs web scans inside msfconsole and stores findings in its database. Useful when you're already working in msfconsole.
+**WMAP (Metasploit plugin, [[metasploit]]):** runs web scans inside msfconsole and stores findings in its database. Useful when you're already working in msfconsole.
 
 ```bash
 # ── msfconsole ────────────────────────────────────────────────
@@ -576,7 +578,7 @@ use auxiliary/scanner/http/http_login          # brute-force HTTP basic auth
 
 Finds what the target has already made public, without touching it.
 
-> **Exam relevance:** exam labs have **no internet** and aren't indexed, so none of this works there. It's for HTB modules, real external tests and understanding the methodology. Passive recon basics → [[02-RECON/index|02-RECON]].
+> **Exam relevance:** exam labs have **no internet** and aren't indexed, so none of this works there. It's for HTB modules, real external tests and understanding the methodology. Passive recon basics → [[recon|02-RECON]].
 
 ### Google Dorking
 

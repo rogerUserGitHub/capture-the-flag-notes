@@ -1,5 +1,7 @@
 # 03a — Enumeration
 
+Related: [[searchsploit]] · [[impacket]] · [[reporting]]
+
 Enumeration means pulling as much information as possible out of every service you find. The pattern never changes: **Nmap tells you what's open → you run the service-specific tool → whatever you find (users, versions, files, creds) feeds the next step.**
 
 ## Contents
@@ -206,7 +208,7 @@ app.inlanefreight.htb.  604800  IN  A  10.129.18.15          ← name · TTL (se
 |`nslookup <domain> <srv>`|Same; also the tool that exists on **Windows** targets: `nslookup -type=srv _ldap._tcp.dc._msdcs.<domain>`|
 |`dnsenum` · `dnsrecon`|Automated: records + AXFR attempt + subdomain brute force (Step 4)|
 |`fierce --domain <domain> --dns-servers <srv>`|Subdomain brute force with **wildcard detection** (spots servers that answer every name)|
-|theHarvester / online services|Passive sources → [[02-RECON/index\|02-RECON]]|
+|theHarvester / online services|Passive sources → [[recon\|02-RECON]]|
 
 #### Step 1 — Find the domain name
 
@@ -321,7 +323,7 @@ for sub in $(cat /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.t
 done | tee subdomains.txt
 ```
 
-> HTB also lists **amass**, **assetfinder** and **puredns**. amass and assetfinder are mostly **passive** (public sources → [[02-RECON/index|02-RECON]]). puredns is a very fast brute-forcer for big public domains, but needs extra setup (massdns + a resolver list). For an internal lab DNS server, dnsenum/dnsrecon/fierce are enough.
+> HTB also lists **amass**, **assetfinder** and **puredns**. amass and assetfinder are mostly **passive** (public sources → [[recon|02-RECON]]). puredns is a very fast brute-forcer for big public domains, but needs extra setup (massdns + a resolver list). For an internal lab DNS server, dnsenum/dnsrecon/fierce are enough.
 
 > **Wildcard DNS:** some servers answer **every** name with the same IP. Then every word "resolves" and the whole wordlist looks valid. Test first with a random name: `dig +short xq7zz3lp.inlanefreight.htb @<target>`. Any answer = wildcard. Ignore results that point to that IP (fierce and dnsenum detect and warn about this).
 

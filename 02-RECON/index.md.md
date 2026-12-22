@@ -1,3 +1,7 @@
+---
+aliases:
+  - recon
+---
 # 02 — Recon
 
 Recon = finding out **what belongs to the target** (domains, hosts, people, technologies) before attacking it. Next step: enumerate every service you find → [[enumeration]].

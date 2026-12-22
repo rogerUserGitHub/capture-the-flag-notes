@@ -1,5 +1,7 @@
 # 06b — Privilege Escalation (Windows)
 
+Related: [[impacket]]
+
 Privilege escalation on Windows means moving from a low-privilege user to **SYSTEM** or **Administrator**. The approach mirrors Linux: **enumerate first, exploit second**. One line of `whoami /priv` output often decides the whole box.
 
 Two things to internalise before you start:

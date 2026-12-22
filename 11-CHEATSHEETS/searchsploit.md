@@ -4,7 +4,7 @@
 
 The workflow: **version from Nmap/banner → search → read → copy → adapt → run**.
 
-Related: [[enumeration]] (where versions come from) · [[nmap]] · [[shells]] (listeners) · [[linux]] / [[windows]] (kernel/public exploits = last resort)
+Related: [[enumeration]] (where versions come from) · [[nmap]] · [[shells]] (listeners) · [[linux]] / [[windows]] (kernel/public exploits = last resort) · [[metasploit]]
 
 > **Exam status**
 > 

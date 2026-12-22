@@ -98,7 +98,7 @@ proxychains nmap -sT --top-ports 100 <internal-target>
 
 ## Update Network Map
 
-After setting up a tunnel, update [[01-network-map]]:
+After setting up a tunnel, update [[01 - Network Map]]:
 
 ```
 | From           | To (range)      | Method  | Command used |

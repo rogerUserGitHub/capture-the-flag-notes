@@ -1,4 +1,10 @@
+---
+aliases:
+  - ffuf
+---
 # ffuf - Web Fuzzer
+
+Related: [[gobuster]] · [[burpsuite]]
 
 ## What is ffuf?
 

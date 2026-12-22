@@ -1,3 +1,8 @@
+---
+aliases:
+  - credentials
+  - 07-CREDENTIALS
+---
 # 07 — Credentials
 
 Credentials are the thread that ties a whole engagement together: a password found on one box unlocks the next box, the database, or root. This note covers the full loop:
@@ -26,6 +31,8 @@ The most common places are **config files**, **logs**, and **history files**. li
 That one line gives you a database login **and** a password to try against every system user.
 
 ### Linux
+
+Full checklist (configs, scripts, logs, Firefox decrypt, pcaps) → [[linux]] §3.7. Quick version:
 
 ```bash
 # ── TARGET MACHINE ────────────────────────────────────────────
@@ -88,7 +95,7 @@ reg query HKLM /f password /t REG_SZ /s 2>nul
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" 2>nul
 ```
 
-Memory and system stores (LSASS, SAM, LSA secrets, DPAPI, NTDS) → [[0.7 cred_harvesting]].
+Memory and system stores (LSASS, SAM, LSA secrets, DPAPI, NTDS) → [[0.7 cred_harvesting]]. Stored app/browser passwords in one run → [[lazagne]].
 
 ### Network shares (SMB)
 
@@ -310,7 +317,7 @@ Get-ChildItem C:\ -Recurse -Include *.pcap,*.pcapng,*.cap -ErrorAction SilentlyC
 
 → copy it to your box ([[file_transfers]]).
 
-**2. Or capture yourself (root needed, passive — not spoofing):**
+**2. Or capture yourself (root needed, passive — not spoofing). More filters → [[tcpdump]]:**
 
 ```bash
 # ── TARGET MACHINE (root) ─────────────────────────────────────

@@ -124,7 +124,7 @@ impacket-secretsdump -sam sam -system system LOCAL
 ```
 
 - [ ] Crack hashes → [[07-CREDENTIALS]]
-- [ ] Pass-the-hash → [[09-ACTIVE-DIRECTORY]]
+- [ ] Pass-the-hash → [[0.0 index]]
 
 ---
 

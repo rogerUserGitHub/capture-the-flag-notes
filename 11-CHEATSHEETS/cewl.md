@@ -1,5 +1,7 @@
 # CeWL - Custom Wordlist Generator
 
+Related: [[ffuf]]
+
 > **Contents** [[#Common Examples]] · [[#Flag Reference]] · [[#Next — Mutate with Rules]] · [[#Combining CeWL with Hydra|+ Hydra]] · [[#Combining CeWL with ffuf|+ ffuf]] · [[#Exam Tips (OSCP / CPTS)|Exam Tips]]
 
 ## What is CeWL?
@@ -95,7 +97,7 @@ Writing your own rules, filtering to the password policy → [[hashcat]] (Custom
 
 ## Combining CeWL with Hydra
 
-Generate a site-specific wordlist, then brute force the login:
+Generate a site-specific wordlist, then brute force the login. Full Hydra syntax → [[hydra]] · AD/SMB logins → `nxc` ([[netexec]] §6):
 
 ```bash
 # Step 1 — generate wordlist from target

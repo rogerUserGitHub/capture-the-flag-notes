@@ -4,7 +4,7 @@ On almost every box you'll need to move files: **enumeration scripts and exploit
 
 There are many methods because targets differ: one has `wget`, another only `curl`, another has a firewall blocking your HTTP server entirely. Learn several.
 
-Related: [[post_exploitation]] · [[peas]] · [[ssh]] · [[shells]] · HTB Academy's _File Transfers_ module goes much deeper.
+Related: [[post_exploitation]] · [[peas]] · [[ssh]] · [[shells]] · HTB Academy's _File Transfers_ module goes much deeper. · [[impacket]] · [[0.8 lateral_movement]]
 
 > **Placeholders:** `ATTACKER_IP` = your VPN IP (`ip a show tun0`). Port `8000` below. Use 80/443 if the target's outbound traffic is filtered.
 
@@ -203,7 +203,7 @@ Get-FileHash C:\Users\Public\id_rsa -Algorithm MD5          # must match your md
 
 ## 3. Windows — Upload to You (exfiltration)
 
-Typical loot: SAM/SYSTEM hives, KeePass files, configs, BloodHound zips.
+Typical loot: SAM/SYSTEM hives, KeePass files, configs, BloodHound zips. Where it comes from → [[0.7 cred_harvesting]] · [[credentials]].
 
 ### SMB share (simplest)
 

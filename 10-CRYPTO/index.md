@@ -92,7 +92,7 @@ ssh-keygen -t rsa -b 4096 -f custom_key
 ssh -i id_rsa user@target
 ```
 
-For abusing found SSH keys → [[07-CREDENTIALS#SSH Key Abuse]]
+For abusing found SSH keys → [[ssh#Using a Found Private Key]]
 
 ---
 

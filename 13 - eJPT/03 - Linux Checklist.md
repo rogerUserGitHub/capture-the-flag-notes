@@ -25,7 +25,7 @@ ip a
 sudo -l
 ```
 
-- [ ] Any binary listed? → check [[11-CHEATSHEETS/gtfobins]]
+- [ ] Any binary listed? → check [GTFOBins](https://gtfobins.github.io/)
 - [ ] `NOPASSWD` on anything? → immediate escalation path
 - [ ] `sudo su` or `sudo bash` available? → done
 

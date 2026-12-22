@@ -234,7 +234,7 @@ nxc smb <target> -u users.txt -p policy.list --continue-on-success
 |2 Add OSINT words|`cewl.list` + your words|`words.list`|`cat \| sort -u`|
 |3 Mutate|`words.list` + rules|`mut.list`|`hashcat --stdout`|
 |4 Filter|`mut.list` + policy|`policy.list`|`grep`|
-|5 Use|`policy.list`|password|hashcat (hash) · hydra / nxc (login)|
+|5 Use|`policy.list`|password|hashcat (hash) · [[hydra]] / [[netexec]] (login)|
 
 The steps below explain each part.
 
@@ -432,10 +432,10 @@ hashcat -m 0 -a 0 hash.txt /usr/share/wordlists/rockyou.txt --force
 - **hashcat or John?** Same results. hashcat for plain hashes (NTLM, MD5, Kerberos); John for `$y$` shadow and everything from `*2john` (SSH keys, ZIPs, KeePass) → [[john]].
 - Common places to find hashes during an engagement:
     - `/etc/shadow` (Linux — needs root/sudo to read)
-    - Windows SAM (`hashdump`, secretsdump, `reg save`)
+    - Windows SAM (`hashdump`, secretsdump, `reg save`) → [[0.7 cred_harvesting]]
     - Database dumps (MySQL, SQLite), web app configs
     - Responder captures (NetNTLMv2 `5600`)
 - **CPTS (AD):** Kerberoast `13100`, AS-REP `18200`, NetNTLMv2 `5600`, DCC2 `2100`.
-- **NTLM `1000` doesn't need cracking to be useful:** pass-the-hash with `nxc` / `evil-winrm -H` / impacket.
+- **NTLM `1000` doesn't need cracking to be useful:** pass-the-hash with `nxc` / `evil-winrm -H` / impacket → [[netexec]] · [[0.8 lateral_movement]].
 - Use `--show` after cracking — if you've already cracked a hash in a previous session, Hashcat won't show it again unless you ask.
 - **Every cracked password: spray it everywhere** (SSH, `su`, SMB, WinRM, web logins). Note where the hash came from for the report.

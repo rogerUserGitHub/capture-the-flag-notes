@@ -1,3 +1,7 @@
+---
+aliases:
+  - reporting
+---
 # Reporting
 
 On **CPTS** the report **is** the exam. Capturing enough flags without a commercial-grade report is a **fail**, and many first attempts fail on the report alone. On **OSCP**, every point you score has to be backed up in the report, or it's worth **zero**.

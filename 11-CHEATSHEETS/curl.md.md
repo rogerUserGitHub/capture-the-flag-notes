@@ -1,4 +1,10 @@
+---
+aliases:
+  - curl
+---
 # curl - HTTP Request Cheatsheet
+
+Related: [[burpsuite]]
 
 ## What is curl?
 

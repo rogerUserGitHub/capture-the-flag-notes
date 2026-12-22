@@ -1,5 +1,7 @@
 # 01 — Methodology
 
+Related: [[searchsploit]] · [[peas]] · [[ffuf]] · [[gobuster]] · [[0.0 index]] · [[10-CRYPTO/index.md|crypto]]
+
 ## Attack Flow
 
 Follow this order. Don't skip phases — missing enum causes rabbit holes later.

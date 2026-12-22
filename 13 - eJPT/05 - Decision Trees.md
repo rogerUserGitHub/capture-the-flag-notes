@@ -78,8 +78,8 @@ Port 8080/8443   → treat as web, often admin panels
 2. id && whoami               → am I already root/SYSTEM?
 3. Situational awareness      → ip a, hostname, ss -tulpn
 4. Harvest credentials        → history, env, config files
-5. Log everything in          → [[02-credential-tracker]]
-6. Run privesc checklist      → [[03-linux-checklist]] or [[04-windows-checklist]]
+5. Log everything in          → [[02 - Credential Tracker]]
+6. Run privesc checklist      → [[03 - Linux Checklist]] or [[04 - Windows Checklist]]
 ```
 
 ---
@@ -94,7 +94,7 @@ Port 8080/8443   → treat as web, often admin panels
 5. FTP
 6. Web login pages
 7. MySQL / DB ports
-8. Log result in              → [[02-credential-tracker]]
+8. Log result in              → [[02 - Credential Tracker]]
 ```
 
 ---
@@ -105,7 +105,7 @@ Port 8080/8443   → treat as web, often admin panels
 1. Did I run a FULL port scan?    → nmap -p- (not just common ports)
 2. Did I try UDP?                 → nmap -sU --top-ports 100
 3. Did I try all services?        → go through every open port
-4. Did I reuse all credentials?   → check [[02-credential-tracker]]
+4. Did I reuse all credentials?   → check [[02 - Credential Tracker]]
 5. Did I brute force directories? → try a bigger wordlist
 6. Did I check the page source?   → hidden fields, comments, JS files
 7. Did I check for subdomains?    → ffuf vhost fuzzing

