@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "07-CREDENTIALS/index.md",
+                "file": "09-ACTIVE-DIRECTORY/0.5 exploitation.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "index"
+              "title": "0.5 exploitation"
             }
           }
         ]
@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "LaZagne",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -185,35 +185,35 @@
       "bases:Create new base": false
     }
   },
-  "active": "7e85ab1a6ddc2762",
+  "active": "003f6650a9ddad08",
   "lastOpenFiles": [
-    "08-PIVOTING/index.md",
+    "09-ACTIVE-DIRECTORY/0.4 enumeruation_authenticated.md",
+    "09-ACTIVE-DIRECTORY/0.3 enumeration.md",
+    "09-ACTIVE-DIRECTORY/0.5 exploitation.md",
     "09-ACTIVE-DIRECTORY/0.7 cred_harvesting.md",
+    "09-ACTIVE-DIRECTORY/0.6 detection.md",
+    "09-ACTIVE-DIRECTORY/0.2 breaching.md",
     "03-ENUMERATION/enumeration.md",
+    "09-ACTIVE-DIRECTORY/0.8 lateral_movement.md",
+    "11-CHEATSHEETS/shells.md",
+    "09-ACTIVE-DIRECTORY/0.1 concepts.md",
+    "09-ACTIVE-DIRECTORY/0.0 index.md",
+    "07-CREDENTIALS/index.md",
     "06-PRIVESC/windows.md",
+    "11-CHEATSHEETS/netexec.md",
+    "08-PIVOTING/index.md",
+    "11-CHEATSHEETS/lazagne.md",
     "11-CHEATSHEETS/curl.md.md",
     "11-CHEATSHEETS/johntheripper.md",
-    "09-ACTIVE-DIRECTORY/0.2 breaching.md",
     "vault-links.patch",
-    "07-CREDENTIALS/index.md",
-    "11-CHEATSHEETS/netexec.md",
     "06-PRIVESC/linux.md",
-    "11-CHEATSHEETS/lazagne.md",
     "11-CHEATSHEETS/file_transfers.md",
     "02-RECON/index.md.md",
     "04-EXPLOITATION/server.md",
     "03-ENUMERATION/web_enumeration.md",
-    "09-ACTIVE-DIRECTORY/0.5 exploitation.md",
     "11-CHEATSHEETS/hashcat.md",
-    "09-ACTIVE-DIRECTORY/0.4 enumeruation_authenticated.md",
-    "09-ACTIVE-DIRECTORY/0.8 lateral_movement.md",
-    "09-ACTIVE-DIRECTORY/0.6 detection.md",
-    "09-ACTIVE-DIRECTORY/0.1 concepts.md",
-    "09-ACTIVE-DIRECTORY/0.0 index.md",
     "09-ACTIVE-DIRECTORY/0.9 Possible Attack Chain.md",
-    "09-ACTIVE-DIRECTORY/0.3 enumeration.md",
     "08-CHEATSHEETS/index.md.md",
-    "05-POST-EXPLOITATION/index.md",
     "12-LABS/HTB/03 Shells & Payloads",
     "12-LABS/HTB/02 Information Gathering - Web Edition",
     "15 - Reporting",

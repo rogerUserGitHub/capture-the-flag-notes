@@ -2,6 +2,8 @@
 
 Related: [[impacket]]
 
+> **Contents** [[#Quick First Pass — run this immediately|Quick first pass]] · [[#Phase 1 — Enumeration|Phase 1 Enumeration]] ([[#Automated Tools|Tools]] · [[#Users & Privileges|Users & privs]] · [[#Operating System, Software & Services|OS & services]] · [[#Network|Network]] · [[#Filesystem & Credentials|Creds]] · [[#Search file contents by keyword|Keyword search]] · [[#Where else credentials hide (domain)|Domain creds]]) · [[#Turning a Finding Into an Exploit — Decision Process|Decision process]] · [[#LOLBAS & accesschk — Reference Toolkit|LOLBAS & accesschk]] · [[#Phase 2 — Exploitation Vectors|Phase 2 Exploitation]] ([[#Token Impersonation (Potato Attacks)|Potatoes]] · [[#SeBackup / SeRestore / SeTakeOwnership|SeBackup etc.]] · [[#Unquoted Service Paths|Unquoted paths]] · [[#Weak Service Permissions|Weak service perms]] · [[#Writable Service Binary|Writable binary]] · [[#AlwaysInstallElevated|AlwaysInstallElevated]] · [[#Saved Credentials|Saved creds]] · [[#Registry AutoLogon Credentials|AutoLogon]] · [[#Scheduled Task Abuse|Sched. tasks]] · [[#DLL Hijacking|DLL hijack]] · [[#Credential Dumping (once you're Admin/SYSTEM)|Cred dumping]] · [[#Pass the Hash|PtH]]) · [[#Public / Kernel Exploits — LAST RESORT|Kernel exploits]] · [[#Exam Tips (CPTS / OSCP)|Exam Tips]]
+
 Privilege escalation on Windows means moving from a low-privilege user to **SYSTEM** or **Administrator**. The approach mirrors Linux: **enumerate first, exploit second**. One line of `whoami /priv` output often decides the whole box.
 
 Two things to internalise before you start:
@@ -676,7 +678,7 @@ evil-winrm -i <target> -u Administrator -H NT_HASH     # WinRM 5985
 nxc smb <subnet>/24 -u Administrator -H NT_HASH --local-auth   # where else does it work?
 ```
 
-> **Only NT hashes can be passed.** NetNTLMv2 and DCC2 must be cracked. More → [[0.8 lateral_movement]].
+> **Only NT hashes can be passed.** NetNTLMv2 and DCC2 must be cracked. Full workflow (RDP with a hash, Invoke-TheHash, why it fails) → [[0.8 lateral_movement#Pass-the-Hash (PtH)|PtH]].
 
 ---
 

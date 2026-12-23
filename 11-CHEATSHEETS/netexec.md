@@ -46,7 +46,7 @@ nxc smb T -u 'guest' -p ''                   # guest account
 nxc smb T -u bob -p 'Passw0rd!'              # domain user (domain auto-detected)
 nxc smb T -u bob -p 'Passw0rd!' -d inlanefreight.local   # domain set explicitly
 nxc smb T -u Administrator -p 'Passw0rd!' --local-auth   # LOCAL account, not domain
-nxc smb T -u Administrator -H <NT_hash>      # pass-the-hash (NT, or LM:NT)
+nxc smb T -u Administrator -H <NT_hash>      # pass-the-hash (NT, or LM:NT) — full PtH workflow → 0.8 lateral_movement
 nxc smb T -u bob -p 'Passw0rd!' -k           # Kerberos (needs hostnames, not IPs)
 nxc smb T --use-kcache                       # Kerberos ticket from KRB5CCNAME
 ```

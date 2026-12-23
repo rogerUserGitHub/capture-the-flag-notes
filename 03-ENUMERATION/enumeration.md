@@ -1305,7 +1305,7 @@ xfreerdp /v:<target> /u:<user> /p:'<pass>' /cert:ignore /drive:loot,/tmp/loot # 
 
 > **"CERTIFICATE NAME MISMATCH" / "self signed certificate"** is normal: the certificate is made out to the hostname (`ILF-SQL-01`) and you connected by IP. Accept it (or `/cert:ignore`).
 
-> **Pass-the-hash over RDP** (`/pth:<NT_hash>`) only works if the target has **Restricted Admin mode** enabled — usually it doesn't. Use the hash with WinRM or WMI instead.
+> **Pass-the-hash over RDP** (`/pth:<NT_hash>`) only works if the target has **Restricted Admin mode** enabled — usually it doesn't. Use the hash with WinRM or WMI instead, or turn it on if you're already admin → [[0.8 lateral_movement#Step 4 — RDP with a hash (xfreerdp)|PtH Step 4]].
 
 > **Brute force** (`hydra rdp://…`) is slow and locks accounts — only with a known policy → [[credentials]]. BlueKeep / MSF scanners → see the note above about OSCP Metasploit limits; BlueKeep can crash the target.
 
@@ -1365,7 +1365,7 @@ wmiexec.py <DOMAIN>/<user>@<target> -hashes :<NT_hash>             # pass-the-ha
 > - A normal user can log in over WMI (so `nxc wmi` shows `[+]`), but can't start a process remotely through DCOM/WMI and can't write to `ADMIN$`.
 > - Check before trying: `nxc wmi` / `nxc smb` shows `(Pwn3d!)` only for admins.
 > - `nxc smb --shares` with no READ,WRITE on `ADMIN$` / `C$` → not admin.
-> - UAC remote restrictions: a local (non-RID-500) admin account can also get denied, because remote logons get a filtered, non-admin token (`LocalAccountTokenFilterPolicy=0`, the default). The built-in `Administrator` and domain admins aren't affected.
+> - UAC remote restrictions: a local (non-RID-500) admin account can also get denied, because remote logons get a filtered, non-admin token (`LocalAccountTokenFilterPolicy=0`, the default). The built-in `Administrator` and domain admins aren't affected. More → [[0.8 lateral_movement#Why PtH fails|Why PtH fails]].
 
 Comparison with psexec / smbexec / atexec → [[0.8 lateral_movement]].
 
