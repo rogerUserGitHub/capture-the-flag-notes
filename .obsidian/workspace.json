@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "09-ACTIVE-DIRECTORY/0.5 exploitation.md",
+                "file": "09-ACTIVE-DIRECTORY/0.4 enumeruation_authenticated.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "0.5 exploitation"
+              "title": "0.4 enumeruation_authenticated"
             }
           }
         ]
@@ -187,14 +187,14 @@
   },
   "active": "003f6650a9ddad08",
   "lastOpenFiles": [
+    "09-ACTIVE-DIRECTORY/0.8 lateral_movement.md",
     "09-ACTIVE-DIRECTORY/0.4 enumeruation_authenticated.md",
     "09-ACTIVE-DIRECTORY/0.3 enumeration.md",
-    "09-ACTIVE-DIRECTORY/0.5 exploitation.md",
-    "09-ACTIVE-DIRECTORY/0.7 cred_harvesting.md",
-    "09-ACTIVE-DIRECTORY/0.6 detection.md",
     "09-ACTIVE-DIRECTORY/0.2 breaching.md",
+    "09-ACTIVE-DIRECTORY/0.7 cred_harvesting.md",
+    "09-ACTIVE-DIRECTORY/0.5 exploitation.md",
+    "09-ACTIVE-DIRECTORY/0.6 detection.md",
     "03-ENUMERATION/enumeration.md",
-    "09-ACTIVE-DIRECTORY/0.8 lateral_movement.md",
     "11-CHEATSHEETS/shells.md",
     "09-ACTIVE-DIRECTORY/0.1 concepts.md",
     "09-ACTIVE-DIRECTORY/0.0 index.md",
