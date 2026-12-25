@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "09-ACTIVE-DIRECTORY/0.7 cred_harvesting.md",
-                "mode": "source",
+                "file": "06-PRIVESC/linux.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "0.7 cred_harvesting"
+              "title": "linux"
             }
           }
         ]
@@ -187,23 +187,25 @@
   },
   "active": "003f6650a9ddad08",
   "lastOpenFiles": [
+    "09-ACTIVE-DIRECTORY/0.7 cred_harvesting.md",
+    "09-ACTIVE-DIRECTORY/0.8 lateral_movement.md",
+    "09-ACTIVE-DIRECTORY/0.1 concepts.md",
+    "Untitled.md",
+    "09-ACTIVE-DIRECTORY/0.6 detection.md",
     "12-LABS/HTB/04 Password attacks/Pass the Ticket (Windows).md",
+    "09-ACTIVE-DIRECTORY/credential-harvesting-merged.md",
     "12-LABS/HTB/03 Shells & Payloads/The Live Engagement.md",
     "12-LABS/HTB/04 Password attacks",
     "12-LABS/HTB/02 Information Gathering - Web Edition/skills_assessment.md",
     "12-LABS/02 Recruit.md.md",
-    "09-ACTIVE-DIRECTORY/0.8 lateral_movement.md",
-    "09-ACTIVE-DIRECTORY/0.7 cred_harvesting.md",
     "09-ACTIVE-DIRECTORY/0.5 exploitation.md",
     "credentials.md",
     "07-CREDENTIALS/index.md",
     "03-ENUMERATION/enumeration.md",
     "04-EXPLOITATION/server.md",
-    "09-ACTIVE-DIRECTORY/0.6 detection.md",
     "09-ACTIVE-DIRECTORY/0.4 enumeruation_authenticated.md",
     "09-ACTIVE-DIRECTORY/0.3 enumeration.md",
     "09-ACTIVE-DIRECTORY/0.2 breaching.md",
-    "09-ACTIVE-DIRECTORY/0.1 concepts.md",
     "09-ACTIVE-DIRECTORY/0.0 index.md",
     "03-ENUMERATION/web_enumeration.md",
     "11-CHEATSHEETS/shells.md",
@@ -212,9 +214,7 @@
     "08-PIVOTING/index.md",
     "11-CHEATSHEETS/lazagne.md",
     "11-CHEATSHEETS/curl.md.md",
-    "11-CHEATSHEETS/johntheripper.md",
     "vault-links.patch",
-    "06-PRIVESC/linux.md",
     "12-LABS/HTB/03 Shells & Payloads",
     "12-LABS/HTB/02 Information Gathering - Web Edition",
     "15 - Reporting",
