@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "09-ACTIVE-DIRECTORY/0.4 enumeruation_authenticated.md",
-                "mode": "preview",
+                "file": "09-ACTIVE-DIRECTORY/0.7 cred_harvesting.md",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "0.4 enumeruation_authenticated"
+              "title": "0.7 cred_harvesting"
             }
           }
         ]
@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "Rubeus",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -187,18 +187,26 @@
   },
   "active": "003f6650a9ddad08",
   "lastOpenFiles": [
+    "12-LABS/HTB/04 Password attacks/Pass the Ticket (Windows).md",
+    "12-LABS/HTB/03 Shells & Payloads/The Live Engagement.md",
+    "12-LABS/HTB/04 Password attacks",
+    "12-LABS/HTB/02 Information Gathering - Web Edition/skills_assessment.md",
+    "12-LABS/02 Recruit.md.md",
     "09-ACTIVE-DIRECTORY/0.8 lateral_movement.md",
+    "09-ACTIVE-DIRECTORY/0.7 cred_harvesting.md",
+    "09-ACTIVE-DIRECTORY/0.5 exploitation.md",
+    "credentials.md",
+    "07-CREDENTIALS/index.md",
+    "03-ENUMERATION/enumeration.md",
+    "04-EXPLOITATION/server.md",
+    "09-ACTIVE-DIRECTORY/0.6 detection.md",
     "09-ACTIVE-DIRECTORY/0.4 enumeruation_authenticated.md",
     "09-ACTIVE-DIRECTORY/0.3 enumeration.md",
     "09-ACTIVE-DIRECTORY/0.2 breaching.md",
-    "09-ACTIVE-DIRECTORY/0.7 cred_harvesting.md",
-    "09-ACTIVE-DIRECTORY/0.5 exploitation.md",
-    "09-ACTIVE-DIRECTORY/0.6 detection.md",
-    "03-ENUMERATION/enumeration.md",
-    "11-CHEATSHEETS/shells.md",
     "09-ACTIVE-DIRECTORY/0.1 concepts.md",
     "09-ACTIVE-DIRECTORY/0.0 index.md",
-    "07-CREDENTIALS/index.md",
+    "03-ENUMERATION/web_enumeration.md",
+    "11-CHEATSHEETS/shells.md",
     "06-PRIVESC/windows.md",
     "11-CHEATSHEETS/netexec.md",
     "08-PIVOTING/index.md",
@@ -207,13 +215,6 @@
     "11-CHEATSHEETS/johntheripper.md",
     "vault-links.patch",
     "06-PRIVESC/linux.md",
-    "11-CHEATSHEETS/file_transfers.md",
-    "02-RECON/index.md.md",
-    "04-EXPLOITATION/server.md",
-    "03-ENUMERATION/web_enumeration.md",
-    "11-CHEATSHEETS/hashcat.md",
-    "09-ACTIVE-DIRECTORY/0.9 Possible Attack Chain.md",
-    "08-CHEATSHEETS/index.md.md",
     "12-LABS/HTB/03 Shells & Payloads",
     "12-LABS/HTB/02 Information Gathering - Web Edition",
     "15 - Reporting",
@@ -222,7 +223,6 @@
     "14 - PT1",
     "Untitled.canvas",
     "13 - eJPT",
-    "00-START-HERE/Untitled",
-    "11-CHEATSHEETS"
+    "00-START-HERE/Untitled"
   ]
 }
