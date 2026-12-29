@@ -3,6 +3,15 @@ aliases:
   - credentials
   - 07-CREDENTIALS
 ---
+---
+
+aliases:
+
+- credentials
+- 07-CREDENTIALS
+
+---
+
 # 07 — Credentials
 
 Credentials are the thread that ties a whole engagement together: a password found on one box unlocks the next box, the database, or root. This note covers the full loop:
@@ -505,6 +514,8 @@ john --wordlist=rockyou.txt <file>.hash
 ## 5. Online Brute Force — Hydra
 
 Guessing passwords against a live service. **Default credentials first** (`creds search <product>`, 2–3 tries) → [[hydra#Default Credentials & Credential Stuffing|default creds]]. **Slow, noisy, and can lock accounts** — check the lockout policy first on Windows/AD ([[0.2 breaching]]), and prefer spraying a few likely passwords over a full wordlist. Full syntax → [[hydra]].
+
+> **Only have names?** Generate usernames for `users.txt` → [[0.2 breaching#Generate the list with username-anarchy|username-anarchy]]
 
 ```bash
 # ── ATTACKER MACHINE ──────────────────────────────────────────

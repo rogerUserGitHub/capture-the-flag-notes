@@ -2,7 +2,7 @@
 
 SSH shows up in three roles during a test: **getting in** (with found passwords or keys), **moving files** (scp/sftp), and **tunnelling** (port forwarding for pivoting). This sheet covers all three.
 
-Related: [[john]] (cracking key passphrases) · [[file_transfers]] · [[pivoting]] · [[post_exploitation]] (SSH-key persistence)
+Related: [[johntheripper]] (cracking key passphrases) · [[file_transfers]] · [[pivoting]] · [[post_exploitation]] (SSH-key persistence)
 
 > **Contents** [[#Connecting]] · [[#Using a Found Private Key|Found key]] · [[#Troubleshooting a key that "should" work|Key troubleshooting]] · [[#Planting Your Own Key (persistence)|Plant key]] · [[#File Transfer over SSH|scp / sftp]] · [[#Tunnelling (pivoting basics)|Tunnelling]] · [[#Exam Tips (CPTS / OSCP)|Exam Tips]]
 

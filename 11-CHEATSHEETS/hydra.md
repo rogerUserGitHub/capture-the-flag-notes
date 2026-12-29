@@ -272,6 +272,7 @@ nxc smb <target> -u users.txt -p passwords.txt --no-bruteforce --continue-on-suc
 - **Hydra for Linux/web services, `nxc` for SMB / WinRM / MSSQL / AD** ([[netexec]]).
 - **Short, targeted lists beat rockyou online.** Exam brute force is meant to finish in minutes: a username you found + a small list. If it runs for an hour, it's probably not the intended path.
 - **Use a username you found** (web page, FTP banner, SMB, email address) with `-l` instead of a big user list.
+- **Only have names?** Generate usernames, then use them with `-L` → [[0.2 breaching#Generate the list with username-anarchy|username-anarchy]]
 - **`-e nsr`** is a cheap first pass: empty password, password = username, reversed username.
 - **`-t 4` for SSH, `-t 1 -W 3` for RDP** — faster isn't better if the service drops you.
 - **HTTP forms: inspect the request first** (Burp / DevTools) to get the path, field names and a reliable `F=` string.

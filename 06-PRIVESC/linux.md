@@ -32,7 +32,7 @@ Privilege escalation ("privesc") means going from the low-privilege user your fi
 
 ## 1. Quick First Pass — run this block on every box
 
-```
+```bash
 # ── TARGET MACHINE ────────────────────────────────────────────
 # §3.1 groups: docker/lxd/disk/adm = often instant root
 id

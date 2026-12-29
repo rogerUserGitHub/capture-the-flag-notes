@@ -2,6 +2,14 @@
 aliases:
   - recon
 ---
+---
+
+aliases:
+
+- recon
+
+---
+
 # 02 — Recon
 
 Recon = finding out **what belongs to the target** (domains, hosts, people, technologies) before attacking it. Next step: enumerate every service you find → [[enumeration]].
@@ -143,6 +151,8 @@ curl -s "https://crt.sh/?q=<domain>&output=json" | jq -r '.[].name_value' | grep
 |**theHarvester**|Emails, subdomains, hosts from public sources|
 |**LinkedIn**|Employee names + job titles → username lists, who the admins are|
 |**GitHub / Pastebin**|Leaked code, config files, credentials, internal hostnames|
+
+> **Only have names?** Generate usernames → [[0.2 breaching#Generate the list with username-anarchy|username-anarchy]]
 
 ```bash
 # ── ATTACKER MACHINE ──────────────────────────────────────────
